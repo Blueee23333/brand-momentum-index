@@ -1,0 +1,69 @@
+# Data Governance
+
+This project collects only publicly accessible, brand-level aggregate information
+for the Lane Crawford Home & Lifestyle Brand Momentum Index.
+
+- **Scope:** The Lane Crawford public Home & Lifestyle brand directory and public,
+  weekly Google Trends interest values for brand/category search terms.
+- **Current snapshot limits:** The saved 30-brand Trends panel is global, not
+  Hong Kong-specific. The current social extract contains 2,034 brand-owned
+  Instagram posts from 17 of 30 brands; only 6.75% of the 30-by-160 weekly
+  brand rows contain a post. The social signal represents brand publishing
+  activity, not consumer-side conversation. The current 12-week Chronos output is an
+  explicitly marked persistence fallback, not a validated forecast.
+- **No personal data:** The collectors do not request, store, or analyze personal
+  profiles, account data, comments, or other personally identifiable information
+  (PII). Do not add login-walled sources or user-level datasets.
+- **Instagram source and access:** Use only Meta Graph API Business Discovery for
+  public Business or Creator brand accounts, from an authorized account and with
+  the required app permissions. Follow `ig_extraction.md` for credential handling,
+  API versioning, pagination, rate limits, and error handling. Never use browser
+  login sessions or scrape profile pages.
+- **Instagram data minimization:** Do not request comments or commenter data.
+  Drop Graph post IDs, usernames, permalinks, and pagination cursors as soon as
+  each response is parsed. Captions are stripped of mentions, links, and common
+  contact identifiers before caching or storing; review outputs before sharing.
+  The local per-brand API cache contains only this reduced brand-owned post data.
+- **Handle review:** Public search and prior project rosters may populate
+  `suggested_review` candidates only. A person must verify the official account
+  and set `verified_status` to `manually_verified` before collection; suggestions
+  are never treated as approval.
+- **Backtest leakage control:** The Step 3 backtest cutoff is 52 weeks before the
+  final Trends week. Backtest feature scalers and the forecasting model are fit
+  only on samples whose target window ends on or before that cutoff. Held-out
+  predictions are generated recursively from that single cutoff; this is not a
+  repeated rolling-origin evaluation. The current comparison includes
+  persistence, SARIMAX, and a pooled LSTM. Chronos-2 is unavailable and its
+  output explicitly falls back to persistence. Full-history index scaling is a
+  separate descriptive run and is not used for historical backtest metrics.
+- **Signal availability:** An absent brand-owned social post week is not evidence
+  of zero consumer interest. Index transforms are fit only on observed social
+  weeks; social-derived scores and alerts are marked unavailable for weeks with
+  no observed posts. Forecast outputs retain fallback status and must not be
+  described as predictive lift. The watchlist reports recent social coverage and
+  does not assign a driving-signal attribution unless a model estimates it.
+- **Search anchor validation:** Before publishing a newly anchored Trends matrix,
+  the collector checks that anchor calibration did not turn an individually
+  observed nonzero brand series into an all-zero series. A failed check stops
+  output generation for review rather than silently treating the series as no
+  search interest.
+- **Access and rate limits:** Use normal public pages and documented/public
+  interfaces only. Trends requests are cached, separated by a randomized
+  5–8-second delay, and retried with exponential backoff. The overnight runner
+  may wait a caller-configured bounded cooldown after HTTP 429; HTTP 403/access
+  denial fails fast without retry or alternate-provider fallback. Respect site/API
+  terms, robots guidance, and published limits; do not bypass access controls.
+- **Auditability:** Keep the brand selection audit in
+  `data/raw/sampling_audit.csv`, response caches in `data/raw/trends_cache/`,
+  source snapshots in `data/raw/`, and generated aggregates in
+  `data/processed/`. Record timestamps, outcomes, and rejection reasons. Avoid
+  putting credentials in source code or committed data; optional SerpApi access
+  reads `SERPAPI_API_KEY` from the environment or a local `.env` file.
+- **Retention and handling:** Review collected outputs before sharing or
+  committing them. This project does not claim that collection is endorsed by
+  Lane Crawford, Google, or Meta; users are responsible for confirming applicable
+  terms and organizational policy before running it.
+
+The Instagram guidance for a possible later project step is strictly limited to
+public Business Discovery aggregates via the Meta Graph API. This repository's
+Step 1 scripts do not collect Instagram data.

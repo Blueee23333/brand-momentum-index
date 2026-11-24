@@ -1,0 +1,31 @@
+brand_name,latest_trend_interest,search_change_4w,search_direction_4w,forecast_12w,forecast_change_12w,forecast_velocity_12w,deep_index,social_coverage_12w,forecast_status,alert,top_driving_signal
+JELLYCAT,22.72727272727273,9.090909090909093,Up,,,,53.49574279785156,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+FRITZ HANSEN,0.1375,-0.010999999999999982,Down,,,,45.71586990356445,0.5,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+STANLEY,37.0,3.0,Up,,,,0.0,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+BANG & OLUFSEN,0.2902777777777778,-0.0763888888888889,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+BARONCELLI,0.0305555555555555,-0.015277777777777803,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+BORGO DELLE TOVAGLIE,0.0055,0.0055,Up,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+CASE,213.63636363636363,-27.27272727272728,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+CATELLANI & SMITH,0.0165,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+CLASSICON,0.0165,-0.011,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+CORSI DESIGN,0.0165,-0.011,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+GLAS ITALIA,0.0165,-0.005499999999999998,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+HAVILAND,0.1705,-0.010999999999999982,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+HERMAN MILLER,2.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+HOUSE OF CAPRICORN,0.0458333333333333,-0.0152777777777778,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+JURA,7.0,-1.0,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+KAUFFMANN,0.0916666666666666,-0.061111111111111185,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+KRUG,0.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+LANGE PRODUCTION,0.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+LES PAS PETITS,0.1,-0.04999999999999999,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+MAISON DEUX,0.25,-0.04999999999999999,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+MEPRA,0.05,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+NADE,0.75,-0.10000000000000009,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+NUVOLE DI STOFFA,0.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+PBM,0.45,-0.4000000000000001,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+SPEXTRUM,0.05,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+TITTOT,0.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+USM,4.0,-1.0,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+VAISSELLE,4.75,1.0,Up,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+VISTA ALEGRE,0.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+VITRA,1.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
