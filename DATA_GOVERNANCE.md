@@ -6,14 +6,15 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
 - **Scope:** The Lane Crawford public Home & Lifestyle brand directory and public,
   weekly Google Trends interest values for brand/category search terms.
 - **Current snapshot limits:** The saved 30-brand Trends panel is global, not
-  Hong Kong-specific. The local Instagram cache has 6,400 records for 17 names
-  matching the current roster. The cleaned post file has 2,034 records across
-  17 names, but only 1,264 records for three current-roster brands; its other
-  770 records are from outside the roster. The weekly feature panel therefore
-  has sparse coverage (6.75% of 30-by-160 brand-weeks). Social signals measure
-  brand publishing activity, not consumer-side conversation. The current
-  12-week Chronos output is an explicitly marked persistence fallback, not a
-  validated forecast.
+  Hong Kong-specific. The local Instagram cache has 31 files and 8,585 records;
+  17 of those brand names match the current roster. The cleaned post file is a
+  derived artifact and must be rebuilt from cache whenever the roster or cache
+  changes: an earlier stale build held only 1,264 current-roster records across
+  three brands plus 770 records from a previous roster. After rebuilding, it
+  holds 6,400 records for 17 roster brands. The remaining 13 roster brands have
+  no usable cache. Social signals measure brand publishing activity, not
+  consumer-side conversation. The current 12-week Chronos output is an
+  explicitly marked persistence fallback, not a validated forecast.
 - **No personal data:** The collectors do not request, store, or analyze personal
   profiles, account data, comments, or other personally identifiable information
   (PII). Do not add login-walled sources or user-level datasets.
@@ -50,6 +51,13 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
   observed nonzero brand series into an all-zero series. A failed check stops
   output generation for review rather than silently treating the series as no
   search interest.
+- **Derived-artifact rebuild:** `brand_posts_clean.parquet` and the weekly
+  feature panel are derived from the per-brand caches and the frozen roster.
+  Rebuild them with `python src/fetch_brand_social.py --rebuild-from-cache`
+  (no API calls) and then `python src/extract_multimodal_features.py` after any
+  roster or cache change. Never treat a stale derived file as the current
+  collection: it can silently retain brands from an older roster and omit
+  brands collected later.
 - **Shareable Instagram metrics export:**
   `data/processed/instagram_brand_post_metrics.csv` contains available
   brand-owned post timestamps, engagement counts, media type, follower-count
