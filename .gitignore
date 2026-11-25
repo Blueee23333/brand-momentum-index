@@ -7,5 +7,3 @@
 .pytest_cache/
 __pycache__/
 *.py[cod]
-data/raw/ig_cache/
-data/raw/img_cache/
