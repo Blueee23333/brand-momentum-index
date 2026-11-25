@@ -1,0 +1,186 @@
+{
+  "brand_name": "MALA THE BRAND",
+  "cached_at": "2026-11-23T09:56:32.446249+00:00",
+  "followers_count": 86311,
+  "media_count": 1198,
+  "collection_complete": null,
+  "collection_skipped": null,
+  "post_count": 25,
+  "posts": [
+    {
+      "timestamp": "2026-11-21T13:00:12+00:00",
+      "like_count": NaN,
+      "comments_count": 2,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-11-18T23:00:07+00:00",
+      "like_count": NaN,
+      "comments_count": 4,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-11-10T16:00:31+00:00",
+      "like_count": NaN,
+      "comments_count": 2,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-11-07T14:01:43+00:00",
+      "like_count": NaN,
+      "comments_count": 6,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-11-06T15:00:07+00:00",
+      "like_count": NaN,
+      "comments_count": 4,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-11-03T16:00:12+00:00",
+      "like_count": NaN,
+      "comments_count": 1,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-11-02T16:01:39+00:00",
+      "like_count": NaN,
+      "comments_count": 0,
+      "media_type": "IMAGE",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-11-01T15:00:44+00:00",
+      "like_count": NaN,
+      "comments_count": 3,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-10-30T14:01:22+00:00",
+      "like_count": NaN,
+      "comments_count": 5,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-10-29T17:00:07+00:00",
+      "like_count": NaN,
+      "comments_count": 0,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-10-28T21:00:32+00:00",
+      "like_count": NaN,
+      "comments_count": 1,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-10-11T15:01:29+00:00",
+      "like_count": NaN,
+      "comments_count": 8,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-10-03T13:00:47+00:00",
+      "like_count": NaN,
+      "comments_count": 4,
+      "media_type": "CAROUSEL_ALBUM",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-30T22:01:09+00:00",
+      "like_count": NaN,
+      "comments_count": 4,
+      "media_type": "IMAGE",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-27T15:00:48+00:00",
+      "like_count": NaN,
+      "comments_count": 4,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-26T13:01:51+00:00",
+      "like_count": NaN,
+      "comments_count": 5,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-24T17:00:19+00:00",
+      "like_count": 1593,
+      "comments_count": 2082,
+      "media_type": "IMAGE",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-22T16:00:42+00:00",
+      "like_count": NaN,
+      "comments_count": 7,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-20T15:00:45+00:00",
+      "like_count": NaN,
+      "comments_count": 2,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-19T13:00:56+00:00",
+      "like_count": NaN,
+      "comments_count": 2,
+      "media_type": "CAROUSEL_ALBUM",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-12T13:01:07+00:00",
+      "like_count": NaN,
+      "comments_count": 1,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-11T21:15:07+00:00",
+      "like_count": NaN,
+      "comments_count": 2,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-04T14:00:53+00:00",
+      "like_count": NaN,
+      "comments_count": 3,
+      "media_type": "IMAGE",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-03T22:53:30+00:00",
+      "like_count": NaN,
+      "comments_count": 5,
+      "media_type": "VIDEO",
+      "followers_count": 86311
+    },
+    {
+      "timestamp": "2026-09-02T22:00:30+00:00",
+      "like_count": NaN,
+      "comments_count": 3,
+      "media_type": "IMAGE",
+      "followers_count": 86311
+    }
+  ]
+}
