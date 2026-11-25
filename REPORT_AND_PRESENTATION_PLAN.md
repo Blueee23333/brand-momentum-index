@@ -29,9 +29,11 @@ user profiling evidence.
 - Report both aggregate and per-brand metrics from `backtest_metrics.csv`,
   including average weekly velocity rank/error/direction metrics alongside trend
   level metrics.
-- State that the current search panel is global and that the current social
-  extract covers 17/30 brands and 6.75% of brand-weeks; it measures official
-  brand posting, not broad consumer buzz.
+- State that the current search panel is global. The local cache has 6,400
+  records for 17 current-roster brands, but the cleaned post file has only 1,264
+  current-roster records across three brands (the other 770 of its 2,034 rows
+  are outside the roster); the weekly panel has 6.75% social-active brand-weeks.
+  Social measures official brand posting, not broad consumer buzz.
 - Call out zeroed anchored Google Trends series and show the new validation
   failure for NUVOLE DI STOFFA, VISTA ALEGRE, and TITTOT; do not use these
   three series for ranking until recalibrated.

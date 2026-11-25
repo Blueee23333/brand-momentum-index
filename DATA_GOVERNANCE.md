@@ -6,11 +6,14 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
 - **Scope:** The Lane Crawford public Home & Lifestyle brand directory and public,
   weekly Google Trends interest values for brand/category search terms.
 - **Current snapshot limits:** The saved 30-brand Trends panel is global, not
-  Hong Kong-specific. The current social extract contains 2,034 brand-owned
-  Instagram posts from 17 of 30 brands; only 6.75% of the 30-by-160 weekly
-  brand rows contain a post. The social signal represents brand publishing
-  activity, not consumer-side conversation. The current 12-week Chronos output is an
-  explicitly marked persistence fallback, not a validated forecast.
+  Hong Kong-specific. The local Instagram cache has 6,400 records for 17 names
+  matching the current roster. The cleaned post file has 2,034 records across
+  17 names, but only 1,264 records for three current-roster brands; its other
+  770 records are from outside the roster. The weekly feature panel therefore
+  has sparse coverage (6.75% of 30-by-160 brand-weeks). Social signals measure
+  brand publishing activity, not consumer-side conversation. The current
+  12-week Chronos output is an explicitly marked persistence fallback, not a
+  validated forecast.
 - **No personal data:** The collectors do not request, store, or analyze personal
   profiles, account data, comments, or other personally identifiable information
   (PII). Do not add login-walled sources or user-level datasets.
@@ -47,6 +50,14 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
   observed nonzero brand series into an all-zero series. A failed check stops
   output generation for review rather than silently treating the series as no
   search interest.
+- **Shareable Instagram metrics export:**
+  `data/processed/instagram_brand_post_metrics.csv` contains available
+  brand-owned post timestamps, engagement counts, media type, follower-count
+  snapshot, and cache collection time for records whose brand names match the
+  current roster. It deliberately excludes captions, media URLs, account and
+  post identifiers, and images. Raw per-account JSON caches and downloaded
+  images stay local and are excluded from Git; follower counts are collection-
+  time snapshots, not historical counts for the post date.
 - **Access and rate limits:** Use normal public pages and documented/public
   interfaces only. Trends requests are cached, separated by a randomized
   5–8-second delay, and retried with exponential backoff. The overnight runner
