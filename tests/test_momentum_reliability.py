@@ -1,9 +1,14 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from src.build_momentum_index import add_alerts, target_window_fit_mask
+from src.extract_multimodal_features import download_image
+from src.fetch_brand_social import rebuild_from_cache
 from src.forecast_and_backtest import build_watchlist, evaluate
 from src.sample_and_fetch_trends import validate_anchored_matrix
 
@@ -132,6 +137,95 @@ class MomentumReliabilityTests(unittest.TestCase):
         result = target_window_fit_mask(frame, requested, cutoff)
 
         self.assertEqual(result.tolist(), [True, False, False, False])
+
+    def test_download_image_offline_cache_skips_network_for_missing_or_mp4(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_dir = Path(tmp)
+            self.assertIsNone(
+                download_image(
+                    "https://example.com/missing.jpg",
+                    cache_dir=cache_dir,
+                    offline_cache=True,
+                )
+            )
+            self.assertIsNone(
+                download_image(
+                    "https://example.com/clip.mp4?token=1",
+                    cache_dir=cache_dir,
+                    pace=False,
+                )
+            )
+
+    def test_rebuild_from_cache_filters_to_current_roster(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            cache_dir = tmp_root / "ig_cache"
+            cache_dir.mkdir()
+            (cache_dir / "keep_brand.json").write_text(
+                json.dumps(
+                    {
+                        "brand_name": "KEEP BRAND",
+                        "posts": [
+                            {
+                                "brand_name": "KEEP BRAND",
+                                "timestamp": "2026-11-01T12:00:00+00:00",
+                                "caption": "hello",
+                                "like_count": 10,
+                                "comments_count": 1,
+                                "media_type": "IMAGE",
+                                "media_url": "https://example.com/a.jpg",
+                                "followers_count": 100,
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (cache_dir / "old_roster.json").write_text(
+                json.dumps(
+                    {
+                        "brand_name": "OLD ROSTER",
+                        "posts": [
+                            {
+                                "brand_name": "OLD ROSTER",
+                                "timestamp": "2026-11-01T12:00:00+00:00",
+                                "caption": "stale",
+                                "like_count": 5,
+                                "comments_count": 0,
+                                "media_type": "IMAGE",
+                                "media_url": "https://example.com/b.jpg",
+                                "followers_count": 50,
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            handles = pd.DataFrame(
+                {
+                    "brand_name": ["KEEP BRAND", "MISSING BRAND"],
+                    "instagram_handle": ["keep", "missing"],
+                    "verified_status": ["manually_verified", "manually_verified"],
+                }
+            )
+            output = tmp_root / "clean.parquet"
+            import src.fetch_brand_social as social
+
+            original_cache_dir = social.CACHE_DIR
+            social.CACHE_DIR = cache_dir
+            try:
+                # cache_file uses default CACHE_DIR bound at definition time unless passed;
+                # patch cache_file temporarily to point at tmp cache_dir.
+                orig_cache_file = social.cache_file
+                social.cache_file = lambda brand, d=cache_dir: orig_cache_file(brand, d)
+                try:
+                    frame = rebuild_from_cache(handles, output)
+                finally:
+                    social.cache_file = orig_cache_file
+            finally:
+                social.CACHE_DIR = original_cache_dir
+
+            self.assertEqual(frame["brand_name"].tolist(), ["KEEP BRAND"])
 
 
 if __name__ == "__main__":

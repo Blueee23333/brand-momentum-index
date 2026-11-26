@@ -11,7 +11,8 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
   derived artifact and must be rebuilt from cache whenever the roster or cache
   changes: an earlier stale build held only 1,264 current-roster records across
   three brands plus 770 records from a previous roster. After rebuilding, it
-  holds 6,400 records for 17 roster brands. The remaining 13 roster brands have
+  holds 6,400 records for 17 roster brands (1,933 of 4,800 weekly brand rows,
+  or 40.27% active brand-weeks). The remaining 13 roster brands have
   no usable cache. Social signals measure brand publishing activity, not
   consumer-side conversation. The current 12-week Chronos output is an
   explicitly marked persistence fallback, not a validated forecast.
@@ -54,10 +55,11 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
 - **Derived-artifact rebuild:** `brand_posts_clean.parquet` and the weekly
   feature panel are derived from the per-brand caches and the frozen roster.
   Rebuild them with `python src/fetch_brand_social.py --rebuild-from-cache`
-  (no API calls) and then `python src/extract_multimodal_features.py` after any
-  roster or cache change. Never treat a stale derived file as the current
-  collection: it can silently retain brands from an older roster and omit
-  brands collected later.
+  (no API calls) and then `python src/extract_multimodal_features.py --offline-cache`
+  (or `python src/extract_multimodal_features.py --cache-images-only` first if
+  new media URLs need caching) after any roster or cache change. Never treat a
+  stale derived file as the current collection: it can silently retain brands
+  from an older roster and omit brands collected later.
 - **Shareable Instagram metrics export:**
   `data/processed/instagram_brand_post_metrics.csv` contains available
   brand-owned post timestamps, engagement counts, media type, follower-count
