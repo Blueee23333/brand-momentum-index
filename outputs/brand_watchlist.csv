@@ -1,31 +1,31 @@
-brand_name,latest_trend_interest,search_change_4w,search_direction_4w,forecast_12w,forecast_change_12w,forecast_velocity_12w,deep_index,social_coverage_12w,forecast_status,alert,top_driving_signal
-STANLEY,37.0,3.0,Up,,,,97.99183654785156,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-BANG & OLUFSEN,0.2902777777777778,-0.0763888888888889,Down,,,,67.81623840332031,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-JELLYCAT,22.72727272727273,9.090909090909093,Up,,,,66.5428237915039,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-CASE,213.63636363636363,-27.27272727272728,Down,,,,65.96211242675781,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-SPEXTRUM,0.05,0.0,Flat,,,,65.90412902832031,0.75,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-HOUSE OF CAPRICORN,0.0458333333333333,-0.0152777777777778,Down,,,,54.20433807373047,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-USM,4.0,-1.0,Down,,,,53.382102966308594,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-HAVILAND,0.1705,-0.010999999999999982,Down,,,,53.03871154785156,0.6666666666666666,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-MAISON DEUX,0.25,-0.04999999999999999,Down,,,,52.86052322387695,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-LES PAS PETITS,0.1,-0.04999999999999999,Down,,,,47.026893615722656,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-MEPRA,0.05,0.0,Flat,,,,46.45349884033203,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-VISTA ALEGRE,0.0,0.0,Flat,,,,45.662109375,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-FRITZ HANSEN,0.1375,-0.010999999999999982,Down,,,,43.496402740478516,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-NUVOLE DI STOFFA,0.0,0.0,Flat,,,,40.36735153198242,1.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-BARONCELLI,0.0305555555555555,-0.015277777777777803,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-BORGO DELLE TOVAGLIE,0.0055,0.0055,Up,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-CATELLANI & SMITH,0.0165,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-CLASSICON,0.0165,-0.011,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-CORSI DESIGN,0.0165,-0.011,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-GLAS ITALIA,0.0165,-0.005499999999999998,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-HERMAN MILLER,2.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-JURA,7.0,-1.0,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-KAUFFMANN,0.0916666666666666,-0.061111111111111185,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-KRUG,0.0,0.0,Flat,,,,,0.4166666666666667,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-LANGE PRODUCTION,0.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-NADE,0.75,-0.10000000000000009,Down,,,,,0.16666666666666666,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-PBM,0.45,-0.4000000000000001,Down,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-TITTOT,0.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-VAISSELLE,4.75,1.0,Up,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
-VITRA,1.0,0.0,Flat,,,,,0.0,fallback:chronos-unavailable,Insufficient evidence,Not estimated
+brand_name,latest_trend_interest,search_change_4w,search_direction_4w,forecast_12w,forecast_change_12w,forecast_velocity_12w,deep_index,social_coverage_12w,forecast_status,alert,top_driving_signal,top_driving_signal_change_z
+STANLEY,37.0,3.0,Up,38.62044143676758,1.6204414367675781,0.1350367863972982,93.89729309082031,1.0,chronos-2,Green Alert,Content hype (rising),1.2304506914020592
+MEPRA,0.0385,-0.011000000000000003,Down,0.03959209471940994,0.0010920947194099431,9.100789328416192e-05,63.48110580444336,1.0,chronos-2,Green Alert,Content hype (falling),-0.6384347267191852
+HAVILAND,0.1705,-0.010999999999999982,Down,0.21292707324028015,0.04242707324028014,0.0035355894366900114,58.63717269897461,0.6666666666666666,chronos-2,Green Alert,Engagement rate (falling),-2.2549377132485326
+SPEXTRUM,0.0495,0.0,Flat,0.05415307730436325,0.004653077304363248,0.0003877564420302707,51.89878845214844,0.75,chronos-2,Green Alert,Content hype (rising),1.3156530933397323
+VITRA,1.0,0.0,Flat,1.720407485961914,0.7204074859619141,0.060033957163492836,50.58859634399414,1.0,chronos-2,Green Alert,Search interest (rising),1.1715417022707142
+SOCIETY LIMONTA,0.011,0.0,Flat,0.012852102518081665,0.0018521025180816657,0.00015434187650680548,48.11615753173828,1.0,chronos-2,Green Alert,Content shift (falling),-1.097966290944096
+CATELLANI & SMITH,0.0165,0.0,Flat,0.017282120883464813,0.0007821208834648125,6.517674028873437e-05,45.735164642333984,1.0,chronos-2,Green Alert,Engagement rate (falling),-0.8111753679395376
+GLAS ITALIA,0.0165,0.0,Flat,0.018069911748170853,0.0015699117481708519,0.00013082597901423765,45.16263198852539,1.0,chronos-2,Green Alert,Content shift (falling),-1.001459228639881
+USM,4.0,-1.0,Down,4.239803791046143,0.23980379104614258,0.019983649253845215,44.462074279785156,1.0,chronos-2,Green Alert,Search interest (falling),-0.5884141022943744
+MAISON DEUX,0.25,-0.04999999999999999,Down,0.30404216051101685,0.054042160511016846,0.004503513375918071,44.23552322387695,1.0,chronos-2,Green Alert,Search interest (rising),0.4628620675021198
+HERMAN MILLER,2.0,0.0,Flat,2.002106189727783,0.002106189727783203,0.00017551581064860025,43.121681213378906,1.0,chronos-2,Green Alert,Engagement velocity (falling),-2.079305822514685
+TITTOT,0.011,-0.005500000000000001,Down,0.012889510951936245,0.0018895109519362456,0.00015745924599468714,42.836708068847656,0.8333333333333334,chronos-2,Green Alert,Content hype (rising),0.5627462791340541
+LES PAS PETITS,0.1,-0.04999999999999999,Down,0.10009118914604187,9.118914604186457e-05,7.5990955034887136e-06,40.164222717285156,1.0,chronos-2,Green Alert,Content hype (falling),-1.157155461016336
+CLASSICON,0.0165,-0.005499999999999998,Down,0.016764428466558456,0.00026442846655845564,2.203570554653797e-05,27.5523624420166,0.6666666666666666,chronos-2,Green Alert,No material signal shift,
+KRUG,1.0,0.0,Flat,1.1674268245697021,0.16742682456970215,0.013952235380808512,,0.4166666666666667,chronos-2,Green Alert,No material signal shift,
+CORSI DESIGN,0.0161764705882352,-0.016176470588235303,Down,0.027014486491680145,0.010838015903444947,0.0009031679919537456,,0.0,chronos-2,Insufficient evidence,Search interest (falling),-0.8551315688243539
+VISTA ALEGRE,1.0,0.0,Flat,1.0,0.0,0.0,36.92577362060547,1.0,chronos-2,Neutral,Content shift (falling),-0.8446053069368332
+FRITZ HANSEN,0.154,0.0,Flat,0.15377922356128693,-0.00022077643871307173,-1.8398036559422643e-05,64.30711364746094,1.0,chronos-2,Red Alert,Search interest (rising),0.8207206870980651
+BANG & OLUFSEN,0.3558823529411765,-0.016176470588235292,Down,0.31956279277801514,-0.036319560163161346,-0.003026630013596779,62.58427429199219,1.0,chronos-2,Red Alert,Engagement velocity (falling),-3.3369247948233283
+GINORI 1735,0.033,-0.005499999999999998,Down,0.03088531643152237,-0.002114683568477632,-0.00017622363070646935,61.2783088684082,1.0,chronos-2,Red Alert,Visual novelty (falling),-2.5333092732870632
+HOUSE OF CAPRICORN,0.0485294117647058,-0.0161764705882353,Down,0.032740965485572815,-0.015788446279132985,-0.0013157038565944155,58.74208068847656,1.0,chronos-2,Red Alert,Engagement velocity (rising),6.8712345466226115
+JELLYCAT,22.72727272727273,9.090909090909093,Up,17.737661361694336,-4.989611365578394,-0.41580094713153287,58.525447845458984,1.0,chronos-2,Red Alert,Search interest (rising),1.7143111034003446
+CASE,213.63636363636363,-27.27272727272728,Down,210.9049530029297,-2.7314106334339385,-0.22761755278616155,57.34814453125,1.0,chronos-2,Red Alert,Engagement velocity (rising),2.987121922665554
+SUITE702,0.0165,0.0,Flat,0.01558731310069561,-0.0009126868993043907,-7.605724160869923e-05,55.36522674560547,1.0,chronos-2,Red Alert,Visual novelty (falling),-0.573476634650906
+SOPHIE LOU JACOBSEN,0.011,0.011,Up,0.00847883801907301,-0.00252116198092699,-0.00021009683174391582,55.22825241088867,1.0,chronos-2,Red Alert,Search interest (rising),1.4347253752846436
+VAISSELLE,4.75,1.0,Up,3.95322847366333,-0.7967715263366699,-0.06639762719472249,48.8577766418457,1.0,chronos-2,Red Alert,Search interest (rising),1.5835126677844307
+JURA,7.0,-1.0,Down,5.972898960113525,-1.0271010398864746,-0.08559175332387288,48.14762878417969,0.5833333333333334,chronos-2,Red Alert,Engagement rate (falling),-0.9449806285858741
+LANGE PRODUCTION,0.0055,-0.0055,Down,0.0004973486065864563,-0.005002651393413543,-0.0004168876161177953,42.77283477783203,0.9166666666666666,chronos-2,Red Alert,Engagement velocity (rising),0.8164058403917017
+RIEDEL,1.1,0.10000000000000009,Up,1.0045292377471924,-0.0954707622528077,-0.007955896854400643,36.657745361328125,1.0,chronos-2,Red Alert,Visual novelty (falling),-1.4629186333892659
+BORGO DELLE TOVAGLIE,0.0055,0.0055,Up,0.0024561421014368534,-0.0030438578985631463,-0.0002536548248802622,24.684301376342773,0.8333333333333334,chronos-2,Red Alert,Search interest (rising),1.301041249666333

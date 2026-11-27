@@ -477,7 +477,12 @@ def build_watchlist(
                 "social_coverage_12w": social_coverage,
                 "forecast_status": forecast_status,
                 "alert": alert,
-                "top_driving_signal": "Not estimated",
+                "top_driving_signal": latest.loc[brand].get(
+                    "top_driving_signal", "Insufficient signal history"
+                ),
+                "top_driving_signal_change_z": latest.loc[brand].get(
+                    "top_driving_signal_change_z", np.nan
+                ),
             }
         )
     return pd.DataFrame(rows).sort_values(["alert", "deep_index"], ascending=[True, False])

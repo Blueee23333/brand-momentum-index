@@ -1,31 +1,31 @@
-brand_name,instagram_handle,category_stratum,verified_status
-JELLYCAT,jellycat,home_lifestyle,manually_verified
-STANLEY,stanley1913_brand,home_lifestyle,manually_verified
-MEPRA,mepraspa,home_lifestyle,manually_verified
-NUVOLE DI STOFFA,nuvoledistoffa_official,home_lifestyle,manually_verified
-VISTA ALEGRE,vistaalegreofficial,home_lifestyle,manually_verified
-HAVILAND,havilandofficiel,home_lifestyle,manually_verified
-NADE,nadestreetwear,home_lifestyle,manually_verified
-BARONCELLI,,home_lifestyle,needs_manual_review
-LES PAS PETITS,lespaspetits,home_lifestyle,manually_verified
-BANG & OLUFSEN,bangolufsen,home_lifestyle,manually_verified
-MAISON DEUX,maisondeux,home_lifestyle,manually_verified
-HOUSE OF CAPRICORN,house.of.capricorn,home_lifestyle,manually_verified
-CASE,case_furniture,home_lifestyle,manually_verified
-KRUG,krugchampagne,home_lifestyle,manually_verified
-USM,usmmodularfurniture,home_lifestyle,manually_verified
-SPEXTRUM,spextrum_global,home_lifestyle,manually_verified
-KAUFFMANN,,home_lifestyle,needs_manual_review
-CORSI DESIGN,corsidesign,home_lifestyle,manually_verified
-FRITZ HANSEN,fritzhansen,home_lifestyle,manually_verified
-VITRA,vitra,home_lifestyle,manually_verified
-HERMAN MILLER,hermanmiller,home_lifestyle,manually_verified
-PBM,,home_lifestyle,needs_manual_review
-CLASSICON,classicon,home_lifestyle,manually_verified
-GLAS ITALIA,glasitalia,home_lifestyle,manually_verified
-LANGE PRODUCTION,langeproduction,home_lifestyle,manually_verified
-VAISSELLE,vaisselle.boutique,home_lifestyle,manually_verified
-BORGO DELLE TOVAGLIE,borgodelletovaglie,home_lifestyle,manually_verified
-TITTOT,tittotglass,home_lifestyle,manually_verified
-JURA,jura_coffee,home_lifestyle,manually_verified
-CATELLANI & SMITH,catellanismith,home_lifestyle,manually_verified
+brand_name,instagram_handle,category_stratum,verified_status,notes
+JELLYCAT,jellycat,home_lifestyle,verified,Official global account
+STANLEY,stanley1913_brand,home_lifestyle,verified,Official global account migrated from @stanley_brand
+MEPRA,mepraspa,home_lifestyle,verified,Official Italian tableware account
+SOPHIE LOU JACOBSEN,sophieloujacobsen,home_lifestyle,verified,Homeware design account; existing complete public Instagram cache
+VISTA ALEGRE,vistaalegreofficial,home_lifestyle,verified,Official Portuguese porcelain and tableware account
+HAVILAND,havilandofficiel,home_lifestyle,verified,Official French Limoges porcelain account
+RIEDEL,riedel_official,home_lifestyle,verified,Official glassware account; existing complete public Instagram cache
+GINORI 1735,ginori1735,home_lifestyle,verified,Official porcelain and home decor account; existing complete public Instagram cache
+LES PAS PETITS,lespaspetits,home_lifestyle,verified,Official French footwear and home slippers account
+BANG & OLUFSEN,bangolufsen,home_lifestyle,verified,Official global audio and lifestyle account
+MAISON DEUX,maisondeux,home_lifestyle,verified,Official Dutch home textiles and design account
+HOUSE OF CAPRICORN,house.of.capricorn,home_lifestyle,verified,Official Portuguese artisanal home decor account
+CASE,case_furniture,home_lifestyle,verified,Official UK contemporary furniture account
+KRUG,krugchampagne,home_lifestyle,verified,Official Champagne Krug account
+USM,usmmodularfurniture,home_lifestyle,verified,Official Swiss modular furniture account
+SPEXTRUM,spextrum_global,home_lifestyle,verified,Official design and home accessories account
+SUITE702,suite702_bedding,home_lifestyle,verified,Bedding and home textiles account; existing complete public Instagram cache
+CORSI DESIGN,corsidesign,home_lifestyle,verified,Official Italian resin homeware account
+FRITZ HANSEN,fritzhansen,home_lifestyle,verified,Official Danish furniture design account
+VITRA,vitra,home_lifestyle,verified,Official Swiss furniture design account
+HERMAN MILLER,hermanmiller,home_lifestyle,verified,Official US furniture design account
+CLASSICON,classicon,home_lifestyle,verified,Official German contemporary furniture account
+GLAS ITALIA,glasitalia,home_lifestyle,verified,Official Italian glass furniture account
+LANGE PRODUCTION,langeproduction,home_lifestyle,verified,Official Danish furniture production account
+VAISSELLE,vaisselle.boutique,home_lifestyle,verified,Official tableware and ceramics account
+BORGO DELLE TOVAGLIE,borgodelletovaglie,home_lifestyle,verified,Official Italian home decor and linen account
+SOCIETY LIMONTA,societylimonta,home_lifestyle,verified,Official Italian home textiles account; existing public cache has 25 posts
+TITTOT,tittotglass,home_lifestyle,verified,Official Taiwanese crystal and glass art account
+JURA,jura_coffee,home_lifestyle,verified,Official Swiss coffee machine account
+CATELLANI & SMITH,catellanismith,home_lifestyle,verified,Official Italian lighting design account

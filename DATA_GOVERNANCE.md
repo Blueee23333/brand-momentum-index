@@ -32,7 +32,8 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
 - **Handle review:** Public search and prior project rosters may populate
   `suggested_review` candidates only. A person must verify the official account
   and set `verified_status` to `manually_verified` before collection; suggestions
-  are never treated as approval.
+  are never treated as approval. The collector also accepts `verified` as an
+  equivalent explicit approval label for manually curated handle tables.
 - **Backtest leakage control:** The Step 3 backtest cutoff is 52 weeks before the
   final Trends week. Backtest feature scalers and the forecasting model are fit
   only on samples whose target window ends on or before that cutoff. Held-out
@@ -46,12 +47,16 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
   weeks; social-derived scores and alerts are marked unavailable for weeks with
   no observed posts. Forecast outputs retain fallback status and must not be
   described as predictive lift. The watchlist reports recent social coverage and
-  does not assign a driving-signal attribution unless a model estimates it.
-- **Search anchor validation:** Before publishing a newly anchored Trends matrix,
-  the collector checks that anchor calibration did not turn an individually
-  observed nonzero brand series into an all-zero series. A failed check stops
-  output generation for review rather than silently treating the series as no
-  search interest.
+  reports the largest standardized observed 4-week signal shift separately
+  from the forecast. This descriptive comparison is not causal attribution.
+- **Search anchor validation:** When a batched comparison loses active weeks
+  that were present in a brand's individual Trends series, the collector retries
+  the brand pairwise against its own and alternate tier anchors and retains the
+  comparison with the most active weeks. If observed activity still becomes
+  all-zero, generation stops rather than silently treating it as no search
+  interest. The 2026-11-22 refresh has nonzero anchored series for all 30 brands;
+  two retain fewer active weeks than their individual series, so calibration
+  remains an approximation and ambiguous queries still need review.
 - **Derived-artifact rebuild:** `brand_posts_clean.parquet` and the weekly
   feature panel are derived from the per-brand caches and the frozen roster.
   Rebuild them with `python src/fetch_brand_social.py --rebuild-from-cache`

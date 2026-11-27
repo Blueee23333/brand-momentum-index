@@ -80,6 +80,14 @@ def normalize_brand_name(value: object) -> str:
     return re.sub(r"\s+", " ", re.sub(r"\s+NEW$", "", str(value).strip(), flags=re.IGNORECASE)).upper()
 
 
+def is_verified_status(value: object) -> bool:
+    return str(value).strip().casefold() in {"manually_verified", "verified"}
+
+
+def is_no_account_status(value: object) -> bool:
+    return str(value).strip().casefold() in {"no_ig_account", "no_official_account"}
+
+
 def normalize_media_url(value: object) -> str:
     url = str(value or "").strip()
     parsed = urlparse(url)
@@ -461,13 +469,13 @@ def main() -> None:
             brand = normalize_brand_name(row["brand_name"])
             handle = row["instagram_handle"].strip()
             status = row["verified_status"].strip()
-            if status == "no_ig_account":
+            if is_no_account_status(status):
                 LOG.info("Skipping %s: marked no_ig_account.", brand)
                 continue
             if not handle:
                 LOG.warning("No handle for %s; skipping pending manual verification.", brand)
                 continue
-            if status != "manually_verified":
+            if not is_verified_status(status):
                 LOG.warning(
                     "Handle for %s is not manually verified; skipping API collection.",
                     brand,

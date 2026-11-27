@@ -94,19 +94,22 @@ values to zero, and clips negative values to zero. The raw series are stored in
 #### Cross-brand anchor calibration
 
 Google Trends keyword comparisons are request-relative, so
-`request_matrix()` calibrates a common scale using overlap requests. It first
-compares non-Stanley brands to Stanley in groups of four, ranks brands by
-observed peak ratio, chooses low and midpoint-volume anchors, then compares the
-high/mid and mid/low anchor pairs. For each tier, the conversion factor maps
-the anchor's peak to its bridge-derived relative peak on a Stanley=100 basis.
-Each remaining brand is fetched in batches alongside its tier anchor and
-scaled by `100 / anchor_peak * tier_scale`. The anchored matrix is written to
-`google_trends_3yr_anchored.csv`, after validating that a previously observed
-nonzero series has not become all zero.
+`request_matrix()` calibrates a common scale using overlap requests. It first compares non-Stanley brands to Stanley in groups of
+four, ranks brands by observed peak ratio, chooses low and midpoint-volume
+anchors, then compares the high/mid and mid/low anchor pairs. For each tier,
+the conversion factor maps the anchor's peak to its bridge-derived relative
+peak on a Stanley=100 basis. Each remaining brand is initially fetched in a
+batch alongside its tier anchor and scaled by `100 / anchor_peak * tier_scale`.
+If that batch loses active weeks present in the brand's individual series, the
+collector retries pairwise against its own and alternate tier anchors, retaining
+the comparison with the most active weeks. The anchored matrix is written to
+`google_trends_3yr_anchored.csv` only after validating that observed activity
+was not erased.
 
 This is peak-based calibration, not a full statistical reconciliation of
-multiple overlapping samples. The raw and anchored series have distinct
-meanings and should not be interchanged silently.
+multiple overlapping samples; pairwise retries reduce, but do not eliminate,
+quantization and ambiguous-query risk. The raw and anchored series have
+distinct meanings and should not be interchanged silently.
 
 ### 2.3 Instagram handle candidates and review
 
@@ -332,9 +335,15 @@ The index builder's weekly alert is:
 - **Neutral** otherwise when social evidence is active;
 - **Insufficient evidence** when `is_active_week != 1`.
 
-`top_driving_signal` is deliberately `Not estimated` for all rows; unobserved
-weeks say `Insufficient evidence`. The index pipeline does not calculate
-feature attribution.
+`top_driving_signal` is the largest standardized observed change among Search
+interest, engagement velocity/rate, content hype/shift, and visual novelty.
+It compares the latest four-week mean with the preceding four-week mean and
+scales the change by the standard deviation of up to 52 earlier weeks. Social
+signals require at least two observed weeks in each comparison window and 12
+historical observations; changes below 0.25 historical standard deviations are
+reported as `No material signal shift`. `top_driving_signal_change_z` records
+the signed standardized change. This is descriptive signal attribution, not a
+causal explanation or an explanation of the 12-week forecast.
 
 Two anomaly-like outputs are produced. `cusum_shift` is a two-sided
 standardized CUSUM with allowance 0.5 and threshold magnitude 4, calculated
@@ -390,17 +399,18 @@ mean activity flag over the latest 12-week window. If forecast status begins
 with `fallback:` or coverage is below 0.25, the alert is `Insufficient
 evidence`; otherwise positive/negative forecast change yields Green/Red and
 zero yields Neutral. Fallback forecasts deliberately make forecast value,
-change, and velocity null. `top_driving_signal` remains `Not estimated`.
+change, and velocity null. The watchlist carries forward the latest observed
+signal shift separately from the forecast, so the two directions can differ.
 
 ## 5. Current outputs and findings
 
 ### 5.1 Current data snapshot
 
 The currently stored panel has 30 brands × 160 weeks = 4,800 weekly rows.
-`brand_posts_clean.parquet` has 2,034 rows across 17 brands; the aligned feature
-table marks 324/4,800 brand-weeks active (6.75%). The handle file has 27
-manually verified accounts and 3 pending manual review. This is sparse social
-coverage and is not a representative social signal for all 30 brands.
+`brand_posts_clean.parquet` has 12,100 rows across all 30 brands; the aligned
+feature table marks 3,978/4,800 brand-weeks active (82.88%). All 30 roster
+handles are marked verified. Active-week coverage does not guarantee every
+signal is equally complete or representative.
 
 The raw Trends and anchored Trends are separate CSVs; anchoring uses request
 relative, peak-based scaling. The matrix-validation function prevents an
@@ -414,25 +424,24 @@ Aggregate `__ALL__` results currently in `outputs/backtest_metrics.csv`:
 
 | Model | Spearman ρ | NDCG@10 | MASE | MAE | Velocity ρ | Velocity MAE | Direction accuracy | Status |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| Persistence | 0.984 | 1.000 | 3.805 | 2.488 | 0.000 | 0.160 | 0.000 | native |
-| SARIMAX | 0.937 | 1.000 | 4.205 | 2.635 | 0.241 | 0.153 | 0.583 | native |
-| Pooled_LSTM | 0.902 | 1.000 | 4.575 | 3.598 | 0.088 | 0.203 | 0.684 | native |
-| Chronos2_Multimodal | 0.984 | 1.000 | 3.805 | 2.488 | 0.000 | 0.160 | 0.000 | `fallback:chronos-unavailable` |
+| Persistence | 0.977 | 1.000 | 4.116 | 2.501 | 0.000 | 0.157 | 0.000 | native |
+| SARIMAX | 0.976 | 1.000 | 4.264 | 2.647 | 0.301 | 0.151 | 0.581 | native |
+| Pooled_LSTM | 0.966 | 1.000 | 4.137 | 4.071 | 0.277 | 0.227 | 0.684 | native |
+| Chronos2_Multimodal | 0.978 | 1.000 | 3.825 | 2.400 | 0.178 | 0.142 | 0.639 | `chronos-2` |
 
-These are the repository's saved results, not a claim that the multimodal
-Chronos model ran. Its exact match with Persistence metrics is consistent with
-the explicit fallback. The displayed aggregate NDCG values are all 1.0 in the
-current file and should be audited for relevance/scale and interpretation
-before being presented as strong discrimination.
+These are the current saved results. Chronos-2 ran successfully for this
+refresh. Aggregate NDCG values are all 1.0 and should be audited for
+relevance/scale and interpretation before being presented as strong
+discrimination.
 
 ### 5.3 Current 12-week watchlist
 
-The saved watchlist has all 30 brands labeled `Insufficient evidence`, because
-its forecast status is `fallback:chronos-unavailable`. `forecast_change_12w`
-and `forecast_velocity_12w` are null, and no driver is estimated. This is
-appropriate fallback handling: saved persistence values are not presented as
-predictive lift. The dashboard should therefore be read as a data/diagnostic
-view, not an actionable forecast ranking, for this run.
+The latest watchlist has 30 Chronos-2 forecasts. Its alerts are 15 Green, 13
+Red, 1 Neutral, and 1 Insufficient evidence. The signal-shift field is
+descriptive and separate from the forecast: for example, JELLYCAT has rising
+Search interest (+1.71 historical standard deviations) while its 12-week
+Chronos forecast change is -4.99. This illustrates why an observed signal
+should not be presented as the cause or explanation of a model forecast.
 
 Example trace from the saved data for JELLYCAT, week ending 2026-11-22:
 
@@ -446,8 +455,8 @@ Example trace from the saved data for JELLYCAT, week ending 2026-11-22:
 | Hype / semantic drift / visual novelty | 0.4193156 / 0.1932236 / 0.1310358 |
 | Anchored Trends interest / scaled score | 22.7273 / 5.0 |
 | Full-history DeepMomentumAE score | 53.4957 in the saved `momentum_index_full.parquet` |
-| Current watchlist forecast status | `fallback:chronos-unavailable`; change not reported |
-| Current watchlist alert | `Insufficient evidence`; driver `Not estimated` |
+| Current watchlist forecast status | `chronos-2`; 12-week forecast available |
+| Current watchlist observed signal | Search interest (rising), +1.71 historical standard deviations |
 
 The feature row and saved full-index row can vary from a fresh recomputation
 because this repository ships generated snapshots and the full model is trained
@@ -470,7 +479,7 @@ are:
 
 1. **Executive Watchlist**: KPI cards, alert distribution, top 12 score-sorted
    brand cards, complete table with forecast status/social coverage, and a
-   dominant-driver label. It displays saved watchlist values; it does not
+   largest-observed-signal label. It displays saved watchlist values; it does not
    calculate new forecasts in the browser.
 2. **Brand Deep Dive**: brand selector, latest index/Trends/PCA/anomaly KPIs,
    three-year lines for DeepMomentumAE, normalized Trends, and equal-weight
@@ -544,9 +553,9 @@ what is currently displayed.
   user-selected business priority. When all rows are insufficient evidence,
   ranking score values can still be displayed and can be mistaken for
   actionable leaders.
-- Dashboard KPI language (“Leading brand”, “Dominant driver”) risks implying
-  actionable ranking/attribution even when current status is fallback and the
-  driver is unestimated. It does show the fallback warning.
+- Dashboard KPI language can still imply stronger business evidence than the
+  external signals support; observed signal changes are explicitly descriptive
+  and not causal or forecast attribution.
 - No dashboard controls for date range, data freshness, source coverage policy,
   calibration status, or uncertainty.
 
@@ -607,9 +616,9 @@ what is currently displayed.
 13. Add a freshness/run-status banner, coverage-aware sorting/filtering,
     confidence/eligibility explanations, and branded-level definitions for
     each index.
-14. Change the dominant-driver card to “Not estimated” unless a valid
-    attribution model is implemented. Avoid inferring “Search” from empty or
-    missing driver values.
+14. Keep the largest observed signal shift distinct from causal and forecast
+    attribution; validate any stronger attribution model before presenting it
+    as an explanation.
 15. Provide source/drill-through provenance, downloadable filtered tables, and
     a clear distinction between observed Trends, observed brand posting, model
     score, and future forecast.
@@ -617,8 +626,10 @@ what is currently displayed.
 ## 9. Reproducible commands
 
 Run commands from the repository root. The environment needs the dependencies
-in `requirements.txt`; multimodal extraction additionally needs model access
-and, for video first frames, `ffmpeg`.
+in `requirements.txt`. Use Python 3.10 or newer for Chronos-2; the
+`chronos-forecasting>=2.0` dependency does not install on Python 3.9.
+Multimodal extraction additionally needs model access and, for video first
+frames, `ffmpeg`.
 
 ```bash
 python3 src/scrape_lc_brands.py
