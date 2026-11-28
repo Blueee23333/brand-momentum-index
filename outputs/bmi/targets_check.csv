@@ -1,0 +1,17 @@
+horizon,model,scope,metric,value,target,direction,met
+1,Chronos-Bolt (pretrained),"learned/pretrained, every horizon",RMSE gain vs Persistence,0.14158731225922327,0.05,>=,True
+1,LightGBM,"learned/pretrained, every horizon",RMSE gain vs Persistence,0.08953443884567847,0.05,>=,True
+1,XGBoost,"learned/pretrained, every horizon",RMSE gain vs Persistence,0.07891342365344012,0.05,>=,True
+1,HistGradientBoosting,"learned/pretrained, every horizon",RMSE gain vs Persistence,0.07455923088965122,0.05,>=,True
+1,GRU,"learned/pretrained, every horizon",RMSE gain vs Persistence,0.027845286132245795,0.05,>=,False
+1,LSTM,"learned/pretrained, every horizon",RMSE gain vs Persistence,0.026330942970686277,0.05,>=,False
+1,Chronos-Bolt (pretrained),best model by RMSE,direction accuracy,0.6072684642438453,0.6,>=,True
+1,Chronos-Bolt (pretrained),best model by RMSE,velocity Spearman (cross-sectional),0.3759947967383607,0.3,>=,True
+4,GRU,"learned/pretrained, every horizon",RMSE gain vs Persistence,0.1517136379396825,0.05,>=,True
+4,LSTM,"learned/pretrained, every horizon",RMSE gain vs Persistence,0.13077996228856648,0.05,>=,True
+4,LightGBM,"learned/pretrained, every horizon",RMSE gain vs Persistence,0.12537843428289852,0.05,>=,True
+4,XGBoost,"learned/pretrained, every horizon",RMSE gain vs Persistence,0.1140238468217577,0.05,>=,True
+4,Chronos-Bolt (pretrained),"learned/pretrained, every horizon",RMSE gain vs Persistence,0.09058628262005863,0.05,>=,True
+4,HistGradientBoosting,"learned/pretrained, every horizon",RMSE gain vs Persistence,-0.17698938495286476,0.05,>=,False
+4,GRU,best model by RMSE,direction accuracy,0.6254777070063694,0.6,>=,True
+4,GRU,best model by RMSE,velocity Spearman (cross-sectional),0.38150348966609277,0.3,>=,True

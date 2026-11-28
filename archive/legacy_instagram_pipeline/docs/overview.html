@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive technical walkthrough of the Lane Crawford Brand Momentum Index pipeline, based on repository source and saved outputs.">
+<title>Brand Momentum Intelligence — Pipeline Walkthrough</title>
+<style>
+:root{--ink:#17201d;--muted:#69756f;--paper:#f4f3ed;--card:#fffefa;--line:#dce1d8;--green:#226a50;--lime:#c8df9b;--gold:#bd9857;--blue:#4977a1;--coral:#ba6657;--shadow:0 16px 42px #23372912}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;color:inherit}a{color:inherit}.shell{max-width:1220px;margin:auto;padding:0 28px}.hero{position:relative;overflow:hidden;background:#15251d;color:#f4f5ee;padding:46px 0 42px}.hero:after{content:"";position:absolute;width:570px;height:570px;right:-60px;top:-320px;border:1px solid #ffffff27;border-radius:50%;box-shadow:0 0 0 65px #ffffff08,0 0 0 140px #ffffff06}.hero .shell{position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.18em;color:#d4be89;font-size:11px;font-weight:800}.hero h1{max-width:760px;font-family:Georgia,serif;font-size:clamp(38px,6vw,72px);line-height:1.04;letter-spacing:-.04em;margin:19px 0 15px}.hero p{max-width:650px;color:#c5d0c8;margin:0;font-size:17px}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}.pill{border:1px solid #ffffff30;color:#e3e9df;border-radius:99px;padding:7px 12px;font-size:12px}.nav{position:sticky;top:0;z-index:5;background:#f4f3edf0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.navin{display:flex;gap:8px;overflow:auto;padding:12px 0}.nav button{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:650}.nav button:hover,.nav button.active{background:#e5ebe1;color:var(--ink)}main{padding:28px 0 70px}.section{scroll-margin-top:82px;margin:28px 0 46px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:17px}.kicker{color:var(--green);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.section h2{font:clamp(28px,4vw,39px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:5px 0 0}.section-head p{max-width:520px;color:var(--muted);margin:0;font-size:13px}.grid{display:grid;gap:15px}.grid.metrics{grid-template-columns:repeat(4,1fr)}.metric,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.metric{padding:18px 20px;min-height:120px}.metric .label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:750}.metric strong{display:block;font:36px/1.2 Georgia,serif;margin:9px 0 4px}.metric small{color:var(--muted)}.pipeline{display:grid;grid-template-columns:repeat(8,minmax(120px,1fr));gap:10px;overflow:auto;padding:5px 1px 14px}.stage{position:relative;min-width:120px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 13px 14px;cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .2s}.stage:hover,.stage.selected{transform:translateY(-3px);border-color:#8ba590;box-shadow:0 12px 22px #17291b18}.stage .n{color:var(--green);font-size:10px;font-weight:900;letter-spacing:.12em}.stage b{display:block;font-size:13px;margin:6px 0 3px}.stage small{display:block;color:var(--muted);font-size:11px;line-height:1.35}.stage:not(:last-child):after{content:"→";position:absolute;right:-11px;top:37%;z-index:1;color:var(--gold);font-size:19px;font-weight:800}.detail-panel{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;padding:23px;margin-top:8px}.detail-panel h3{margin:0 0 9px;font:23px Georgia,serif}.detail-panel p{color:var(--muted);margin:0 0 14px}.tagrow{display:flex;flex-wrap:wrap;gap:7px}.tag{border:1px solid var(--line);background:#f6f7f1;border-radius:99px;padding:5px 9px;color:#536158;font-size:11px}.codebox{background:#18271f;color:#e2ebdf;border-radius:12px;padding:16px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto}.flow-note{padding:14px 16px;background:#edf2e8;border-radius:12px;color:#526250;font-size:13px;margin-top:13px}.duo{grid-template-columns:1fr 1fr}.chart-card{padding:20px;min-height:325px}.chart-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.chart-title h3{font:22px Georgia,serif;margin:0}.chart-title p{color:var(--muted);margin:5px 0 0;font-size:12px}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:12px 0}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.chart{width:100%;height:220px;overflow:visible}.chart text{font:10px system-ui;fill:#78837a}.chart .gridline{stroke:#e8ebe4;stroke-width:1}.chart .line{fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.chart .dot{stroke:white;stroke-width:2;cursor:crosshair}.chart .area{opacity:.08}.tooltip{position:fixed;z-index:9;pointer-events:none;background:#17251e;color:white;border-radius:9px;padding:8px 10px;font-size:11px;box-shadow:0 8px 22px #15251d33;opacity:0;transform:translateY(4px);transition:.12s}.tooltip.show{opacity:1;transform:translateY(0)}.bars{display:grid;gap:12px;margin:23px 0 8px}.barrow{display:grid;grid-template-columns:140px 1fr 34px;gap:10px;align-items:center;font-size:12px}.bartrack{height:13px;border-radius:99px;background:#eff1eb;overflow:hidden}.barfill{height:100%;width:0;border-radius:99px;background:var(--green);transition:width 1s cubic-bezier(.2,.8,.2,1)}.barrow strong{text-align:right;font-size:12px}.chartfoot{font-size:11px;color:var(--muted);margin-top:14px}.trace{padding:21px}.trace-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.trace-head h3{font:24px Georgia,serif;margin:0}.switches{display:flex;gap:6px;background:#eef0e9;padding:4px;border-radius:10px}.switches button{border:0;background:transparent;border-radius:7px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}.switches button.active{background:white;color:var(--ink);box-shadow:0 2px 6px #14281a14}.trace-intro{color:var(--muted);font-size:13px;margin:9px 0 16px}.record-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.record{border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:opacity .2s,transform .2s}.record.hide{display:none}.record h4{margin:0;padding:11px 13px;background:#f1f3ed;font-size:12px;letter-spacing:.04em}.record .body{padding:12px 13px}.field{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 0;border-bottom:1px dashed #e6e9e1;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}.field:last-child{border:0}.field span:first-child{color:#718078}.field span:last-child{text-align:right;overflow-wrap:anywhere;max-width:190px}.trace-foot{margin-top:13px;padding:12px;background:#fff7e7;border:1px solid #f1e4c4;border-radius:10px;color:#705f38;font-size:12px}.split{grid-template-columns:1.1fr .9fr}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.data-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}.data-table th,.data-table td{text-align:left;padding:10px 12px;border-bottom:1px solid #ecefe8}.data-table th{color:#647169;background:#f3f5ef;font-size:10px;text-transform:uppercase;letter-spacing:.08em}.data-table tr:last-child td{border-bottom:0}.status{display:inline-flex;align-items:center;gap:6px;color:#8b5a26;background:#fff2da;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800}.status:before{content:"";width:6px;height:6px;background:#d39b39;border-radius:50%}.callout{padding:17px;border-radius:13px;background:#edf4ee;border:1px solid #dce8dd;color:#344b3b;font-size:13px}.callout.warning{background:#fff5e3;border-color:#f0e2c3;color:#705a2b}.callout strong{display:block;margin-bottom:4px}.modelcards{grid-template-columns:repeat(4,1fr)}.model{padding:18px}.model .modelno{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.12em}.model h3{font:20px Georgia,serif;margin:7px 0}.model p{color:var(--muted);font-size:12px;margin:0}.math{margin-top:12px;padding:10px;background:#f2f4ee;border-radius:8px;font:11px/1.5 ui-monospace,Menlo,monospace;color:#47574b}.timeline{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.phase{padding:14px;border:1px solid var(--line);border-radius:11px;background:#fafbf7}.phase b{font-size:12px}.phase p{font-size:11px;color:var(--muted);margin:5px 0 0}.limgrid{grid-template-columns:repeat(3,1fr)}.lim{padding:17px}.lim b{display:block;margin-bottom:7px}.lim p{font-size:12px;color:var(--muted);margin:0}.priority{display:inline-block;color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:900;margin-bottom:7px}.recgrid{grid-template-columns:repeat(3,1fr)}.rec{padding:16px}.rec b{display:flex;gap:8px;align-items:center;margin-bottom:7px}.rec b i{font-style:normal;width:23px;height:23px;display:grid;place-items:center;background:#e8efe6;color:var(--green);border-radius:50%;font-size:11px}.rec p{font-size:12px;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);font-size:11px}.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}.reveal.visible{opacity:1;transform:translateY(0)}@media(max-width:900px){.grid.metrics{grid-template-columns:repeat(2,1fr)}.pipeline{grid-template-columns:repeat(4,minmax(125px,1fr))}.stage:nth-child(4):after{display:none}.modelcards{grid-template-columns:repeat(2,1fr)}.limgrid,.recgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.shell{padding:0 16px}.hero{padding:37px 0}.section-head{display:block}.section-head p{margin-top:9px}.grid.duo,.grid.split{grid-template-columns:1fr}.detail-panel{grid-template-columns:1fr;padding:17px}.record-grid{grid-template-columns:1fr}.modelcards,.limgrid,.recgrid{grid-template-columns:1fr}.barrow{grid-template-columns:110px 1fr 26px}.trace{padding:15px}.trace-head{align-items:flex-start}.switches{width:100%;overflow:auto}.switches button{white-space:nowrap}.chart-card{padding:15px}.metric{padding:14px}.metric strong{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <div class="eyebrow">Technical walkthrough · implementation as found</div>
+    <h1>From public signals<br>to brand momentum.</h1>
+    <p>An interactive map of the Lane Crawford Brand Momentum Index: source collection, feature engineering, model outputs, forecast caveats, and the dashboard. Explanations and sample values are grounded in this repository’s saved files and code.</p>
+    <div class="hero-meta"><span class="pill">30 brands · 160 weeks</span><span class="pill">2023-11-05 → 2026-11-22</span><span class="pill">Brand-level public aggregates</span><span class="pill">Current forecast: fallback</span></div>
+  </div>
+</header>
+<div class="nav"><div class="shell navin">
+  <button class="active" data-target="overview">Snapshot</button><button data-target="pipeline">Pipeline</button><button data-target="trace">Data trace</button><button data-target="analysis">Analysis</button><button data-target="findings">Findings</button><button data-target="dashboard">Dashboard</button><button data-target="limits">Limitations</button><button data-target="improve">Next steps</button>
+</div></div>
+<main class="shell">
+  <section id="overview" class="section reveal">
+    <div class="section-head"><div><div class="kicker">01 · Run snapshot</div><h2>What the stored outputs say</h2></div><p>These are repository data snapshots, not fresh API calls. The current run demonstrates the intended safeguards: sparse or fallback evidence is shown as insufficient instead of a fabricated trend call.</p></div>
+    <div class="grid metrics">
+      <article class="metric"><div class="label">Portfolio panel</div><strong>4,800</strong><small>30 brands × 160 weekly dates</small></article>
+      <article class="metric"><div class="label">Clean social records</div><strong>2,034</strong><small>Collected across 17 of 30 brands</small></article>
+      <article class="metric"><div class="label">Active social weeks</div><strong>6.75%</strong><small>324 of 4,800 brand-weeks</small></article>
+      <article class="metric"><div class="label">Watchlist evidence</div><strong>0 / 30</strong><small>All insufficient: saved forecast is fallback</small></article>
+    </div>
+  </section>
+
+  <section id="pipeline" class="section reveal">
+    <div class="section-head"><div><div class="kicker">02 · Pipeline explorer</div><h2>Click a stage to inspect the contract</h2></div><p>Stages follow the source-to-dashboard dependency graph. “Run overnight” covers collection and feature creation only; index building and forecast/dashboard are separate operations.</p></div>
+    <div class="pipeline" id="pipelineStages"></div>
+    <div class="card detail-panel" id="stageDetail" aria-live="polite"></div>
+  </section>
+
+  <section id="trace" class="section reveal">
+    <div class="section-head"><div><div class="kicker">03 · Concrete record trace</div><h2>JELLYCAT · week ending 22 Nov 2026</h2></div><p>Sample values are from the saved Parquet/CSV outputs. The “extracted” view is the collector’s retained, privacy-minimized post row—not a raw API payload containing IDs or URLs.</p></div>
+    <div class="card trace">
+      <div class="trace-head"><h3>One week, through three transformations</h3><div class="switches" role="tablist" aria-label="Trace stage">
+        <button class="active" data-view="all">All stages</button><button data-view="extracted">Extracted rows</button><button data-view="processed">Weekly feature</button><button data-view="result">Index &amp; watchlist</button>
+      </div></div>
+      <p class="trace-intro">Two retained posts roll up into one brand-week feature row; the feature row is joined with anchored search data to produce the index and downstream watchlist status.</p>
+      <div class="record-grid">
+        <article class="record" data-stage="extracted"><h4>01 · Extracted / retained post rows</h4><div class="body">
+          <div class="field"><span>brand_name</span><span>JELLYCAT</span></div>
+          <div class="field"><span>timestamps (UTC)</span><span>Nov 16 · Nov 18, 2026</span></div>
+          <div class="field"><span>media_type</span><span>VIDEO × 2</span></div>
+          <div class="field"><span>like_count</span><span>14,262 · 14,700</span></div>
+          <div class="field"><span>comments_count</span><span>227 · 262</span></div>
+          <div class="field"><span>followers_count</span><span>3,526,664</span></div>
+          <div class="field"><span>caption</span><span>sanitized text retained</span></div>
+        </div></article>
+        <article class="record" data-stage="processed"><h4>02 · Aggregated weekly feature row</h4><div class="body">
+          <div class="field"><span>post_count</span><span>2</span></div>
+          <div class="field"><span>total_likes</span><span>28,962</span></div>
+          <div class="field"><span>total_comments</span><span>489</span></div>
+          <div class="field"><span>engagement_rate</span><span>0.0084896</span></div>
+          <div class="field"><span>engagement_velocity</span><span>-0.7874787</span></div>
+          <div class="field"><span>nlp_hype_score</span><span>0.4193156</span></div>
+          <div class="field"><span>semantic drift</span><span>0.1932236</span></div>
+          <div class="field"><span>visual novelty</span><span>0.1310358</span></div>
+          <div class="field"><span>is_active_week</span><span>1</span></div>
+        </div></article>
+        <article class="record" data-stage="result"><h4>03 · Joined index &amp; watchlist result</h4><div class="body">
+          <div class="field"><span>trend_interest</span><span>22.7273</span></div>
+          <div class="field"><span>trend_score</span><span>5.0 / 100</span></div>
+          <div class="field"><span>deep_index (full)</span><span>53.4957 / 100</span></div>
+          <div class="field"><span>forecast status</span><span>fallback:chronos-unavailable</span></div>
+          <div class="field"><span>forecast change</span><span>not reported (null)</span></div>
+          <div class="field"><span>alert</span><span>Insufficient evidence</span></div>
+          <div class="field"><span>driver attribution</span><span>Not estimated</span></div>
+        </div></article>
+      </div>
+      <div class="trace-foot"><b>Formula:</b> (28,962 likes + 2 × 489 comments) / 3,526,664 collection-time followers = 0.0084896. The saved watchlist intentionally suppresses forecast change when the optional Chronos model falls back to persistence.</div>
+    </div>
+  </section>
+
+  <section id="analysis" class="section reveal">
+    <div class="section-head"><div><div class="kicker">04 · Analysis</div><h2>Signals are normalized, compared, and guarded</h2></div><p>Three scores serve different purposes. Scores are fit-window-relative, not absolute measures, and social metrics remain unavailable where the brand did not post.</p></div>
+    <div class="grid modelcards">
+      <article class="card model"><div class="modelno">01 · BASELINE</div><h3>Equal-weight z-score</h3><p>Four features: engagement rate, four-week engagement velocity, NLP hype, visual novelty. Standardize on observed fit weeks and average.</p><div class="math">mean(z₁, z₂, z₃, z₄)<br>→ fit-set min-max 0–100</div></article>
+      <article class="card model"><div class="modelno">02 · LINEAR</div><h3>One-component PCA</h3><p>Five standardized features, including semantic drift. Orient component toward positive fit-period Trends correlation.</p><div class="math">PCA(5 signals) → PC₁<br>→ fit-set min-max 0–100</div></article>
+      <article class="card model"><div class="modelno">03 · NONLINEAR</div><h3>DeepMomentumAE</h3><p>Denoising autoencoder with scalar bottleneck. Reconstruction objective plus ranking loss on two-week Trends velocity.</p><div class="math">MSE + 0.10 × pairwise softplus<br>latent direction aligned to trend change</div></article>
+      <article class="card model"><div class="modelno">04 · WATCHLIST</div><h3>Eligibility gate</h3><p>Forecast change is compared with latest search interest. Fallback status or under-25% recent social coverage blocks Green/Red alerts.</p><div class="math">fallback OR coverage &lt; .25<br>→ “Insufficient evidence”</div></article>
+    </div>
+    <div class="grid duo" style="margin-top:15px">
+      <article class="card chart-card"><div class="chart-title"><div><h3>JELLYCAT · recent index trace</h3><p>Actual saved 12-week values; hover points for exact week and value.</p></div></div>
+        <div class="legend"><span><i style="background:#226a50"></i>Deep index</span><span><i style="background:#bd9857"></i>Trends score</span><span><i style="background:#4977a1"></i>Equal-weight baseline</span></div><svg id="trendChart" class="chart" viewBox="0 0 640 230" role="img" aria-label="Twelve-week JELLYCAT index series"></svg>
+        <div class="chartfoot">Trend score uses full-fit min-max scaling; social indices are only shown on active weeks. This chart visualizes the stored full-history index, not a forecast.</div>
+      </article>
+      <article class="card chart-card"><div class="chart-title"><div><h3>Current alert distribution</h3><p>Watchlist output by status (30 brands total).</p></div></div>
+        <div class="bars" id="alertBars"></div>
+        <div class="callout warning"><strong>Why zero Green/Red alerts?</strong>Current saved forecast status is <code>fallback:chronos-unavailable</code>. Forecast values/change are withheld, so every brand correctly remains “Insufficient evidence.”</div>
+        <div class="chartfoot">Alert counts are read from outputs/brand_watchlist.csv, not inferred from index scores.</div>
+      </article>
+    </div>
+    <div class="timeline">
+      <div class="phase"><b>Backtest fit window</b><p>Default cutoff = final Trends week minus 52 weeks. Standardizers and index models fit on active weeks at or before cutoff; forecasts are evaluated on later weeks.</p></div>
+      <div class="phase"><b>Descriptive full run</b><p>Full-history scaling is written separately for the watchlist. It is descriptive and should not be substituted for historical backtest indices.</p></div>
+    </div>
+  </section>
+
+  <section id="findings" class="section reveal">
+    <div class="section-head"><div><div class="kicker">05 · Saved findings</div><h2>Benchmarks and output reality</h2></div><p>The data currently shows strong rank correlations for persistence on the saved holdout, while the intended multimodal model is unavailable. Metrics alone do not prove business lift.</p></div>
+    <div class="grid split">
+      <div class="card" style="padding:20px">
+        <h3 style="font:22px Georgia,serif;margin:0 0 12px">Aggregate one-year holdout metrics</h3>
+        <div class="tablewrap"><table class="data-table"><thead><tr><th>Model</th><th>Spearman ρ</th><th>NDCG@10</th><th>MASE</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Persistence</td><td>0.984</td><td>1.000</td><td>3.805</td><td>native</td></tr>
+          <tr><td>SARIMAX</td><td>0.937</td><td>1.000</td><td>4.205</td><td>native</td></tr>
+          <tr><td>Pooled LSTM</td><td>0.902</td><td>1.000</td><td>4.575</td><td>native</td></tr>
+          <tr><td>Chronos2 multimodal</td><td>0.984</td><td>1.000</td><td>3.805</td><td>fallback</td></tr>
+        </tbody></table></div>
+        <p class="chartfoot">Chronos’ exact match with persistence metrics is consistent with the explicit fallback. Current all-1.000 aggregate NDCG needs an implementation/interpretation audit.</p>
+      </div>
+      <div class="grid">
+        <div class="callout"><strong>Potential success: guarded output</strong>The watchlist does not turn a persistence fallback into a model claim. Forecast change/velocity are null, driver is not estimated, and all 30 alerts remain insufficient.</div>
+        <div class="callout warning"><strong>Known evaluation edge case</strong>The two-week forward trend velocity is calculated before applying the backtest fit cutoff. Up to the last two training labels can include post-cutoff observations; fix and add a leakage regression test before relying on strict backtest claims.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="section reveal">
+    <div class="section-head"><div><div class="kicker">06 · Dashboard</div><h2>Streamlit renders saved outputs</h2></div><p>The UI is a reader of precomputed Parquet/CSV artifacts. It does not run feature extraction or model inference on page load.</p></div>
+    <div class="grid duo">
+      <article class="card model"><div class="modelno">TAB 01</div><h3>Executive Watchlist</h3><p>Portfolio KPIs, alert-mix Plotly bar, top 12 score-sorted brand cards, and a complete table with search, forecast, momentum, coverage, alert, and status columns.</p></article>
+      <article class="card model"><div class="modelno">TAB 02</div><h3>Brand Deep Dive</h3><p>Brand selector, latest deep/Trends/PCA KPIs, 3-year Plotly lines, neural anomaly markers, 12-row signal history, and latest signal mix.</p></article>
+      <article class="card model"><div class="modelno">TAB 03</div><h3>AI Benchmarking</h3><p>Aggregate NDCG chart and metric table, model selector, and per-brand worst-MASE results. Shows status to distinguish Chronos fallback from native inference.</p></article>
+      <article class="card model"><div class="modelno">DATA CONTRACT</div><h3>File-backed view</h3><p>Prefers momentum_index_full.parquet, falls back to backtest index. Loads brand_watchlist.csv and backtest_metrics.csv; watchlist can be rebuilt from latest index if absent.</p></article>
+    </div>
+    <div class="flow-note">UI caveat: score-based leader cards can remain visible even if the run has no eligible forecast evidence. Current fallback warning is present, but eligibility/freshness should be more prominent before decision use.</div>
+  </section>
+
+  <section id="limits" class="section reveal">
+    <div class="section-head"><div><div class="kicker">07 · Limits</div><h2>What the pipeline cannot conclude</h2></div><p>Coverage and model status constrain every downstream interpretation. These are implementation facts, not hypothetical model caveats.</p></div>
+    <div class="grid limgrid">
+      <article class="card lim"><b>Social is sparse</b><p>17/30 brands appear in the cleaned post data; only 324 of 4,800 brand-weeks are active. Posting is not consumer demand.</p></article>
+      <article class="card lim"><b>Trend scale is calibrated heuristically</b><p>Cross-query alignment uses low/mid/high peak bridges, with possible anchor noise and query ambiguity.</p></article>
+      <article class="card lim"><b>Forecast fallback in saved run</b><p>Chronos-2 was unavailable. The 12-week output uses persistence; no forecast lift/change is reported.</p></article>
+      <article class="card lim"><b>Index values are relative</b><p>Min-max scores depend on fit-window extrema. Do not compare across runs/modes as absolute units.</p></article>
+      <article class="card lim"><b>Heuristic proxies</b><p>Comment weight, text anchor phrases, and cosine “novelty” are not independently validated business outcomes.</p></article>
+      <article class="card lim"><b>One holdout, no uncertainty</b><p>Metrics lack intervals; aggregate NDCG is 1.0 for every saved model and needs scrutiny.</p></article>
+      <article class="card lim"><b>Potential cutoff leakage</b><p>Forward two-week velocity targets are formed before the backtest cutoff is applied.</p></article>
+      <article class="card lim"><b>External dependencies</b><p>API quotas, expiring media URLs, Transformers, model downloads, GPU/CPU variance, and ffmpeg can affect processing.</p></article>
+      <article class="card lim"><b>Attribution not built</b><p>Top-driving-signal is always “Not estimated”; anomalies are investigation flags, not causal explanations.</p></article>
+    </div>
+  </section>
+
+  <section id="improve" class="section reveal">
+    <div class="section-head"><div><div class="kicker">08 · Recommendations</div><h2>Prioritize trust before complexity</h2></div><p>Sequenced around evaluation integrity and honest product behavior, then data reliability and model/UI improvements.</p></div>
+    <div class="grid recgrid">
+      <article class="card rec"><b><i>1</i> P0 · Close the leakage path</b><p>Recompute forward targets inside each training fold or censor labels crossing cutoff; test that changing held-out values cannot change training outputs.</p></article>
+      <article class="card rec"><b><i>2</i> P0 · Make fallback unmistakable</b><p>Promote status/coverage, suppress actionable leader language when all rows are ineligible, and separate fallback persistence from model forecast.</p></article>
+      <article class="card rec"><b><i>3</i> P0 · Audit ranking metric</b><p>Use a justified gain transform for NDCG, verify it with hand-calculated fixtures, and explain why current aggregate scores saturate at 1.0.</p></article>
+      <article class="card rec"><b><i>4</i> P1 · Create run manifest</b><p>Orchestrate all eight stages and tie source windows, model revisions, cutoffs, freshness, and output hashes to one run.</p></article>
+      <article class="card rec"><b><i>5</i> P1 · Raise data coverage</b><p>Expand verified brand posting coverage; report posting coverage separately from engagement conditional on posting.</p></article>
+      <article class="card rec"><b><i>6</i> P2 · Improve validation</b><p>Use rolling-origin backtests, uncertainty intervals, feature sensitivity tests, and cached embeddings/media features before adding model complexity.</p></article>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="shell">Grounded in repository code and saved artifacts: <code>src/</code>, <code>dashboard/app.py</code>, <code>data/processed/</code>, <code>outputs/</code>, <code>DATA_GOVERNANCE.md</code>. Sample post captions/media URLs are intentionally not reproduced. <span style="float:right">Standalone HTML · no external chart library</span></div></footer>
+<div class="tooltip" id="tooltip"></div>
+<script>
+const stageData=[
+ {title:"Brand directory",sub:"Scrape + immutable snapshot",file:"src/scrape_lc_brands.py",body:"Fetches or renders Lane Crawford’s public Home & Lifestyle directory. Keeps unique Lane Crawford brand links matching the expected /brand/ path shape; removes whitespace and trailing NEW. Output: lc_master_brands.csv with brand_name, brand_url, scraped_at.",tags:["requests / Playwright","UTC timestamp","exclusive snapshot write"]},
+ {title:"Portfolio + Trends",sub:"30 names · weekly global series",file:"src/sample_and_fetch_trends.py",body:"Selects exactly 30 brands. JELLYCAT and STANLEY are compulsory; other candidates need ≥25% nonzero weeks. Fetches a 160-Sunday series, caches Trendspyg results, and optionally falls back to SerpApi. Writes audit, roster, raw matrix, then calibrated anchored matrix.",tags:["seed 42","2023-11-05—2026-11-22","Stanley-relative bridge"]},
+ {title:"Handle review",sub:"Candidates are not approval",file:"src/map_brand_handles.py",body:"Finds public profile candidates from retailer pages and optional public-source suggestions. Output status must be manually_verified before collection. Current roster: 27 manually verified, 3 pending review.",tags:["human verification","no guessed approval","30 roster rows"]},
+ {title:"Social extract",sub:"Meta Business Discovery",file:"src/fetch_brand_social.py",body:"Requests brand-owned public Business/Creator account aggregates via Graph API. Filters UTC dates, sanitizes captions, preserves only the minimized retained schema, paginates safely, and caches complete per-brand collections.",tags:["2,034 saved posts","17 covered brands","no comments / commenter data"]},
+ {title:"Weekly features",sub:"4,800 aligned brand-weeks",file:"src/extract_multimodal_features.py",body:"Maps posts to Sunday-ending weeks; computes weighted engagement, four-week engagement velocity, embedding similarity to intent phrases, semantic centroid distance, and SigLIP visual centroid distance. No-post weeks are zero-filled but flagged inactive.",tags:["BGE-M3","SigLIP","is_active_week distinguishes missing"]},
+ {title:"Momentum index",sub:"Baseline · PCA · autoencoder",file:"src/build_momentum_index.py",body:"One-to-one joins anchored Trends with the feature panel. Fits transforms on observed fit-window rows, emits three 0–100 indices, reconstruction error, CUSUM shift, neural anomaly, and evidence-gated alerts.",tags:["backtest cutoff = T−52w","full run is descriptive","potential forward-target leakage at boundary"]},
+ {title:"Forecast + benchmark",sub:"Holdout and 12-week outlook",file:"src/forecast_and_backtest.py",body:"Benchmarks Persistence, SARIMAX, pooled LSTM, and optional Chronos-2. Writes rank/error/velocity metrics and a 12-week watchlist. If Chronos is unavailable, persistence is explicitly labeled fallback and forecast change is hidden.",tags:["saved Chronos status: fallback","no driver attribution","30 insufficient-evidence alerts"]},
+ {title:"Dashboard",sub:"Streamlit + Plotly",file:"dashboard/app.py",body:"Loads saved Parquet/CSV outputs and renders Executive Watchlist, Brand Deep Dive, and AI Benchmarking tabs. No inference runs in the UI. Fallback warning is shown when relevant.",tags:["3 tabs","interactive Plotly","precomputed outputs"]}
+];
+const stages=document.getElementById("pipelineStages"),detail=document.getElementById("stageDetail");
+function renderStage(i){document.querySelectorAll(".stage").forEach((el,n)=>el.classList.toggle("selected",n===i));const s=stageData[i];detail.innerHTML=`<div><div class="kicker">Stage ${String(i+1).padStart(2,"0")} · ${s.file}</div><h3>${s.title}</h3><p>${s.body}</p><div class="tagrow">${s.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div><div><div class="codebox">${s.file}<br><br>${s.sub}<br><br>→ Writes the next stage’s saved input</div><div class="flow-note">Select another card to follow the data contracts end-to-end.</div></div>`}
+stageData.forEach((s,i)=>{const b=document.createElement("button");b.className="stage";b.innerHTML=`<span class="n">STEP ${String(i+1).padStart(2,"0")}</span><b>${s.title}</b><small>${s.sub}</small>`;b.onclick=()=>renderStage(i);stages.appendChild(b)});renderStage(0);
+
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.target).scrollIntoView({behavior:"smooth"});document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b))}));
+document.querySelectorAll(".switches button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".switches button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".record").forEach(r=>r.classList.toggle("hide",b.dataset.view!=="all"&&r.dataset.stage!==b.dataset.view))}));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.08});document.querySelectorAll(".reveal").forEach(e=>obs.observe(e));
+
+const series=[
+ {w:"Sep 06",d:73.15144,t:3,b:25.87409},{w:"Sep 13",d:69.66412,t:3,b:19.66514},{w:"Sep 20",d:29.26029,t:3,b:41.91688},{w:"Sep 27",d:76.68891,t:3,b:15.42397},
+ {w:"Oct 04",d:83.81677,t:3,b:27.16234},{w:"Oct 11",d:72.58991,t:3,b:25.88593},{w:"Oct 18",d:71.67403,t:3,b:22.72624},{w:"Oct 25",d:77.56956,t:3,b:22.97186},
+ {w:"Nov 01",d:75.03243,t:4,b:23.24521},{w:"Nov 08",d:76.25661,t:4,b:35.55904},{w:"Nov 15",d:75.11194,t:5,b:26.19849},{w:"Nov 22",d:53.49574,t:5,b:32.31564}
+];
+const chart=document.getElementById("trendChart"),W=640,H=230,L=38,R=10,T=10,B=30,innerW=W-L-R,innerH=H-T-B;
+const x=i=>L+i*innerW/(series.length-1),y=v=>T+(100-v)*innerH/100;
+let svg=`<defs><linearGradient id="areaGreen" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#226a50"/><stop offset="1" stop-color="#226a50" stop-opacity="0"/></linearGradient></defs>`;
+[0,25,50,75,100].forEach(v=>{svg+=`<line class="gridline" x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+3}" text-anchor="end">${v}</text>`});
+function pathFor(key){return series.map((p,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(p[key]).toFixed(1)}`).join(" ")}
+svg+=`<path class="area" d="${pathFor("d")} L${x(series.length-1)},${y(0)} L${x(0)},${y(0)} Z" fill="url(#areaGreen)"/>`;
+[{k:"d",c:"#226a50"},{k:"t",c:"#bd9857"},{k:"b",c:"#4977a1"}].forEach(s=>{svg+=`<path class="line" stroke="${s.c}" d="${pathFor(s.k)}"/>`;series.forEach((p,i)=>{svg+=`<circle class="dot" data-i="${i}" data-k="${s.k}" cx="${x(i)}" cy="${y(p[s.k])}" r="4.3" fill="${s.c}"/>`})});
+series.forEach((p,i)=>{if(i%2===0||i===series.length-1)svg+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${p.w}</text>`});chart.innerHTML=svg;
+const tip=document.getElementById("tooltip"),names={d:"Deep index",t:"Trends score",b:"Equal-weight baseline"};
+chart.querySelectorAll(".dot").forEach(dot=>{dot.addEventListener("mousemove",e=>{const p=series[+dot.dataset.i],key=dot.dataset.k;tip.innerHTML=`<b>${p.w} 2026</b><br>${names[key]}: ${p[key].toFixed(2)}`;tip.style.left=(e.clientX+13)+"px";tip.style.top=(e.clientY+13)+"px";tip.classList.add("show")});dot.addEventListener("mouseleave",()=>tip.classList.remove("show"))});
+const alerts=[["Green Alert",0,"#226a50"],["Neutral",0,"#89928b"],["Red Alert",0,"#ba6657"],["Insufficient evidence",30,"#bd9857"]],barRoot=document.getElementById("alertBars");
+alerts.forEach(([label,n,color])=>{const row=document.createElement("div");row.className="barrow";row.innerHTML=`<span>${label}</span><div class="bartrack"><div class="barfill" style="background:${color}" data-width="${n/30*100}%"></div></div><strong>${n}</strong>`;barRoot.appendChild(row)});
+setTimeout(()=>document.querySelectorAll(".barfill").forEach(e=>e.style.width=e.dataset.width),150);
+</script>
+</body>
+</html>

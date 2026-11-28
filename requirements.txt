@@ -1,19 +1,25 @@
-pandas
-numpy
+# Google Trends-only BMI stack
+pandas>=2.2
+numpy>=1.26
+scipy
+scikit-learn
+statsmodels
+pyarrow
+
+# Forecasting / ML
+torch>=2.6
+xgboost
+lightgbm
+prophet
+ruptures
+
+# Presentation
+streamlit
+plotly
+
+# Data provenance (portfolio snapshot + Trends fetch)
 requests
 beautifulsoup4
 playwright
 trendspyg
 tqdm
-torch>=2.6
-torchvision>=0.21
-transformers
-pillow
-sentence-transformers
-scikit-learn
-pyarrow
-scipy
-statsmodels
-streamlit
-plotly
-chronos-forecasting>=2.0

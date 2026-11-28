@@ -1,95 +1,111 @@
-# Data Governance
+# Data Governance — Google Trends-only BMI
 
-This project collects only publicly accessible, brand-level aggregate information
-for the Lane Crawford Home & Lifestyle Brand Momentum Index.
+This project builds a Brand Momentum Index for the Lane Crawford Home & Lifestyle
+portfolio using **public, brand-level aggregate search data only**.
 
-- **Scope:** The Lane Crawford public Home & Lifestyle brand directory and public,
-  weekly Google Trends interest values for brand/category search terms.
-- **Current snapshot limits:** The saved 30-brand Trends panel is global, not
-  Hong Kong-specific. The local Instagram cache has 31 files and 8,585 records;
-  17 of those brand names match the current roster. The cleaned post file is a
-  derived artifact and must be rebuilt from cache whenever the roster or cache
-  changes: an earlier stale build held only 1,264 current-roster records across
-  three brands plus 770 records from a previous roster. After rebuilding, it
-  holds 6,400 records for 17 roster brands (1,933 of 4,800 weekly brand rows,
-  or 40.27% active brand-weeks). The remaining 13 roster brands have
-  no usable cache. Social signals measure brand publishing activity, not
-  consumer-side conversation. The current 12-week Chronos output is an
-  explicitly marked persistence fallback, not a validated forecast.
-- **No personal data:** The collectors do not request, store, or analyze personal
-  profiles, account data, comments, or other personally identifiable information
-  (PII). Do not add login-walled sources or user-level datasets.
-- **Instagram source and access:** Use only Meta Graph API Business Discovery for
-  public Business or Creator brand accounts, from an authorized account and with
-  the required app permissions. Follow `ig_extraction.md` for credential handling,
-  API versioning, pagination, rate limits, and error handling. Never use browser
-  login sessions or scrape profile pages.
-- **Instagram data minimization:** Do not request comments or commenter data.
-  Drop Graph post IDs, usernames, permalinks, and pagination cursors as soon as
-  each response is parsed. Captions are stripped of mentions, links, and common
-  contact identifiers before caching or storing; review outputs before sharing.
-  The local per-brand API cache contains only this reduced brand-owned post data.
-- **Handle review:** Public search and prior project rosters may populate
-  `suggested_review` candidates only. A person must verify the official account
-  and set `verified_status` to `manually_verified` before collection; suggestions
-  are never treated as approval. The collector also accepts `verified` as an
-  equivalent explicit approval label for manually curated handle tables.
-- **Backtest leakage control:** The Step 3 backtest cutoff is 52 weeks before the
-  final Trends week. Backtest feature scalers and the forecasting model are fit
-  only on samples whose target window ends on or before that cutoff. Held-out
-  predictions are generated recursively from that single cutoff; this is not a
-  repeated rolling-origin evaluation. The current comparison includes
-  persistence, SARIMAX, and a pooled LSTM. Chronos-2 is unavailable and its
-  output explicitly falls back to persistence. Full-history index scaling is a
-  separate descriptive run and is not used for historical backtest metrics.
-- **Signal availability:** An absent brand-owned social post week is not evidence
-  of zero consumer interest. Index transforms are fit only on observed social
-  weeks; social-derived scores and alerts are marked unavailable for weeks with
-  no observed posts. Forecast outputs retain fallback status and must not be
-  described as predictive lift. The watchlist reports recent social coverage and
-  reports the largest standardized observed 4-week signal shift separately
-  from the forecast. This descriptive comparison is not causal attribution.
-- **Search anchor validation:** When a batched comparison loses active weeks
-  that were present in a brand's individual Trends series, the collector retries
-  the brand pairwise against its own and alternate tier anchors and retains the
-  comparison with the most active weeks. If observed activity still becomes
-  all-zero, generation stops rather than silently treating it as no search
-  interest. The 2026-11-22 refresh has nonzero anchored series for all 30 brands;
-  two retain fewer active weeks than their individual series, so calibration
-  remains an approximation and ambiguous queries still need review.
-- **Derived-artifact rebuild:** `brand_posts_clean.parquet` and the weekly
-  feature panel are derived from the per-brand caches and the frozen roster.
-  Rebuild them with `python src/fetch_brand_social.py --rebuild-from-cache`
-  (no API calls) and then `python src/extract_multimodal_features.py --offline-cache`
-  (or `python src/extract_multimodal_features.py --cache-images-only` first if
-  new media URLs need caching) after any roster or cache change. Never treat a
-  stale derived file as the current collection: it can silently retain brands
-  from an older roster and omit brands collected later.
-- **Shareable Instagram metrics export:**
-  `data/processed/instagram_brand_post_metrics.csv` contains available
-  brand-owned post timestamps, engagement counts, media type, follower-count
-  snapshot, and cache collection time for records whose brand names match the
-  current roster. It deliberately excludes captions, media URLs, account and
-  post identifiers, and images. Raw per-account JSON caches and downloaded
-  images stay local and are excluded from Git; follower counts are collection-
-  time snapshots, not historical counts for the post date.
-- **Access and rate limits:** Use normal public pages and documented/public
-  interfaces only. Trends requests are cached, separated by a randomized
-  5–8-second delay, and retried with exponential backoff. The overnight runner
-  may wait a caller-configured bounded cooldown after HTTP 429; HTTP 403/access
-  denial fails fast without retry or alternate-provider fallback. Respect site/API
-  terms, robots guidance, and published limits; do not bypass access controls.
-- **Auditability:** Keep the brand selection audit in
-  `data/raw/sampling_audit.csv`, response caches in `data/raw/trends_cache/`,
-  source snapshots in `data/raw/`, and generated aggregates in
-  `data/processed/`. Record timestamps, outcomes, and rejection reasons. Avoid
-  putting credentials in source code or committed data; optional SerpApi access
-  reads `SERPAPI_API_KEY` from the environment or a local `.env` file.
-- **Retention and handling:** Review collected outputs before sharing or
-  committing them. This project does not claim that collection is endorsed by
-  Lane Crawford, Google, or Meta; users are responsible for confirming applicable
-  terms and organizational policy before running it.
+## Scope
 
-The Instagram guidance for a possible later project step is strictly limited to
-public Business Discovery aggregates via the Meta Graph API. This repository's
-Step 1 scripts do not collect Instagram data.
+- **In scope:** the public Lane Crawford Home & Lifestyle brand directory and
+  public weekly Google Trends interest values for the 30 selected brands.
+- **Out of scope and removed:** Instagram posts, captions, images, video,
+  comment or commenter data, follower-level data, and any form of image or
+  multimodal analysis. The previous social pipeline is archived under
+  `archive/legacy_instagram_pipeline/` and is not read by the current pipeline.
+- **No personal data:** no profiles, user-level records, PII, login-walled
+  sources, or browser-session scraping. Do not add them.
+
+## Data sources and limits
+
+- **Trends geography is global**, not Hong Kong-specific. Results describe global
+  search interest, not local sell-through.
+- **Each brand series is self-normalised to its own maximum of 100.** Raw levels
+  are not comparable across brands. The pipeline therefore uses within-brand
+  percentiles and weekly cross-sectional ranks. The old peak-anchored matrix is
+  not used because its bridge calibration collapsed several brands to zero.
+- **Sparse brands** are flagged (tiers B/C), smoothed and shrunk toward neutral.
+  They are never imputed with synthetic demand. An absent search week is not
+  evidence of zero consumer interest.
+- **Trends requests** are cached, separated by randomized delays, and retried
+  with backoff. Respect site/API terms and published limits; do not bypass access
+  controls.
+
+## Validation and leakage control
+
+- The evaluation split is **strictly chronological 80/20**: the first 128 weeks
+  train, the last 32 weeks test. No shuffling.
+- All scalers, brand means/standard deviations, percentile histories and model
+  parameters are fit on training data only.
+- Targets are direct h-step-ahead values. Origins whose target crosses the split
+  boundary are excluded from both folds.
+- **Live forecasts** start from the final observed week and use only observed
+  history; they are model projections, not realised outcomes.
+- No model ever falls back to realised future values. Prophet failures fall back
+  to flat persistence and are labelled as such.
+
+## Signal interpretation
+
+- The BMI is **relative to peers within each week** (a percentile), not an
+  absolute demand level.
+- CUSUM flags are causal structural-shift signals. PELT breaks are retrospective
+  and labelled as such.
+- Association between search interest and brand momentum is not causal proof.
+- Low-signal brands carry a confidence label and should be read directionally.
+
+## Auditability
+
+- Brand selection decisions: `data/raw/sampling_audit.csv`.
+- Raw Trends cache: `data/raw/trends_cache/`.
+- Processed panels: `data/processed/`.
+- Generated diagnostics and models: `outputs/bmi/`.
+- Model seeds, split boundaries, feature lists and metrics are written alongside
+  the outputs (`features_manifest.json`, `audit_portfolio.json`,
+  `forecast_metrics.csv`).
+
+## Archive cleanup log
+
+Date: 2026-11-26. Reason: the Instagram scope was removed from the submission, and
+the legacy social files held post-level records, captions, media URLs and
+follower-level counts, which the course Q&A forbids storing (no PII, anonymise,
+no follower-level data).
+
+Deleted (irreversible, not recoverable from this workspace):
+
+| File | What it contained |
+|---|---|
+| `archive/legacy_instagram_pipeline/data_processed/brand_posts_clean.parquet` | 2,034 post-level rows: captions, media URLs, like/comment counts, follower counts |
+| `archive/legacy_instagram_pipeline/data_processed/weekly_multimodal_features.parquet` | Weekly features built from posts, including follower counts and follower observation fields |
+| `archive/legacy_instagram_pipeline/outputs/momentum_index_full.parquet` | Panel carrying follower counts and post-derived fields |
+| `archive/legacy_instagram_pipeline/outputs/momentum_index_backtest.parquet` | Same as above, backtest copy |
+| `archive/legacy_instagram_pipeline/outputs/forecast_12w.parquet` | Forecasts derived from the Instagram pipeline |
+| `archive/legacy_instagram_pipeline/outputs/brand_watchlist.csv` | Watchlist with social coverage fields |
+| `archive/legacy_instagram_pipeline/outputs/backtest_metrics.csv` | Backtest metrics of the Instagram pipeline |
+
+Kept, with reasons:
+
+- `archive/legacy_instagram_pipeline/data_processed/brand_handles_30.csv`: public
+  brand-account handles only (brand_name, handle, stratum, verification). These are
+  business accounts, not personal data, and the course brief asked for them.
+- `archive/legacy_instagram_pipeline/src/`, `docs/`, `dashboard/`, `tests/`: legacy
+  code and documentation. They contain no data. `fetch_brand_social.py` is a collector
+  that is not run by any current step. Delete the whole `archive/legacy_instagram_pipeline/`
+  folder before submission if course policy forbids keeping scraper code.
+
+No file in the active pipeline (`src/bmi/`, `data/`, `outputs/bmi/`) references the
+deleted files.
+
+## Pre-trained model and acceptance targets
+
+- A zero-shot pre-trained time-series model, Amazon Chronos-Bolt
+  (`amazon/chronos-bolt-small`), is evaluated on the same 80/20 holdout. It is never
+  fitted on this project's data; it receives only past Trends values at each origin.
+- Acceptance targets are declared in `src/bmi/config.py` (`TARGETS`) and checked in
+  `outputs/bmi/targets_check.csv`. They were written after the first benchmark run,
+  so they are acceptance criteria, not a blind test. Paired bootstrap intervals over
+  test origins are in `outputs/bmi/bootstrap_comparison.csv`.
+- PCA robustness check: fitted on the first 128 weeks only (`outputs/bmi/pca_fit.json`).
+
+## Retention and sharing
+
+Review generated outputs before redistribution. This project does not claim
+endorsement by Lane Crawford or Google; users are responsible for confirming
+applicable terms and organisational policy.
