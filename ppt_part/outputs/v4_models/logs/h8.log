@@ -1,0 +1,40 @@
+== 80/20 split, horizon 8, cutoff 2026-04-12
+  model ZeroChange (persistence)
+  model SeasonalNaive
+  model MomentumContinuation
+  model EqualWeightIndex
+  model PCAIndex
+  model Ridge
+  model GradientBoosting
+  model Chronos2
+W1130 12:07:29.736000 11980 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/amazon/chronos-2 "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/amazon/chronos-2/resolve/29ec3766d36d6f73f0696f85560a422f50e8498c/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/amazon/chronos-2/29ec3766d36d6f73f0696f85560a422f50e8498c/config.json?%2Famazon%2Fchronos-2%2Fresolve%2F29ec3766d36d6f73f0696f85560a422f50e8498c%2Fconfig.json=&etag=%22f3207394965100a2aa18820b87da3d2bbad3b1f0%22 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/resolve-cache/models/amazon/chronos-2/29ec3766d36d6f73f0696f85560a422f50e8498c/config.json?%2Famazon%2Fchronos-2%2Fresolve%2F29ec3766d36d6f73f0696f85560a422f50e8498c%2Fconfig.json=&etag=%22f3207394965100a2aa18820b87da3d2bbad3b1f0%22 "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/amazon/chronos-2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+HTTP Request: GET https://huggingface.co/api/models/amazon/chronos-2 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/amazon/chronos-2/revision/main "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/amazon/chronos-2/resolve/29ec3766d36d6f73f0696f85560a422f50e8498c/model.safetensors "HTTP/1.1 302 Found"
+HTTP Request: GET https://huggingface.co/api/models/amazon/chronos-2/xet-read-token/29ec3766d36d6f73f0696f85560a422f50e8498c "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 8158.63it/s]
+  model SARIMAX
+  model LSTM
+  model Prophet
+Importing plotly failed. Interactive plots will not work.
+== 52-week holdout (TA check), horizon 8, cutoff 2025-11-23
+  model ZeroChange (persistence)
+  model SeasonalNaive
+  model MomentumContinuation
+  model EqualWeightIndex
+  model PCAIndex
+  model Ridge
+  model GradientBoosting
+  model Chronos2
+  model SARIMAX
+  model LSTM
+  model Prophet
+Done. Selected model for watchlist: Chronos2. See results/h8/RESULTS.md
