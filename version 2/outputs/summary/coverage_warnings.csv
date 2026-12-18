@@ -1,0 +1,31 @@
+brand_name,ig_coverage_class,weekly_ig_status,weekly_ig_warning,followers_count,total_posts_count,likes_visibility
+JELLYCAT,complete_3y,Complete 3-year weekly history,Complete weekly history; eligible for ablation.,3500000,869,visible
+MAISON DEUX,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",74200,2977,unknown
+NADE,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",35900,176,unknown
+VAISSELLE,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",96400,858,unknown
+NUVOLE DI STOFFA,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",37400,962,unknown
+LES PAS PETITS,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",40000,1525,unknown
+VITRA,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",1300000,3271,unknown
+TITTOT,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",1099,410,unknown
+CATELLANI & SMITH,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",64200,1355,unknown
+CLASSICON,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",52900,1306,unknown
+FRITZ HANSEN,capped_recent,Capped 6-week recent sample,Capped 6-week sample; likes hidden; not modelled.,808000,3886,hidden
+USM,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",444000,2055,unknown
+BORGO DELLE TOVAGLIE,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",124000,3278,unknown
+KRUG,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",269000,688,unknown
+PBM,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",730,652,unknown
+HERMAN MILLER,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",604000,3011,unknown
+GLAS ITALIA,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",132000,1883,unknown
+MEPRA,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",10800,151,unknown
+SPEXTRUM,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",5783,619,unknown
+LANGE PRODUCTION,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",4765,1414,unknown
+BANG & OLUFSEN,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",693000,798,unknown
+HOUSE OF CAPRICORN,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",17900,95,unknown
+VISTA ALEGRE,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",370000,3794,unknown
+CASE,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",21100,1542,unknown
+CORSI DESIGN,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",18500,781,unknown
+BARONCELLI,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",5106,414,unknown
+STANLEY,complete_3y,Complete 3-year weekly history,Complete weekly history; eligible for ablation.,1700000,2500,visible
+KAUFFMANN,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",1834,378,unknown
+JURA,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",756,242,unknown
+HAVILAND,none,"No public weekly history (NaN, not 0)","No public weekly IG post/like history; excluded from ablation, retained in Trends model.",29700,207,unknown

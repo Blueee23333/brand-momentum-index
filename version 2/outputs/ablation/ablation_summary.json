@@ -1,0 +1,168 @@
+{
+  "scope": {
+    "brands_modelled": [
+      "JELLYCAT",
+      "STANLEY"
+    ],
+    "brands_excluded_no_weekly_history": 27,
+    "capped_brand_reported_separately": "FRITZ HANSEN",
+    "target": "Google Trends search interest at h weeks ahead",
+    "split": "strict chronological 80/20 (128 train / 32 test weeks)",
+    "no_imputation": true
+  },
+  "horizons": {
+    "1": {
+      "n_train": 188,
+      "n_test": 62,
+      "cutoff_week": "2026-04-19",
+      "models": {
+        "Persistence": {
+          "alpha": NaN
+        },
+        "Trends only (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.318205053575535,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "IG weekly only (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.445707180450319,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "Trends + IG posts (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.313721794103111,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "Trends + IG likes (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.3459736317666735,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "Trends + IG weekly compact (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.3446521644026435,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "Trends + IG weekly full (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.542130852071755,
+          "n_fit": 150,
+          "n_val": 38
+        }
+      },
+      "rmse": {
+        "persistence": 4.4991038534213645,
+        "trends_only": 4.840124926746289,
+        "ig_only": 4.47748428733223,
+        "trends_plus_ig_posts": 4.927788272606679,
+        "trends_plus_ig_likes": 4.845825443342308,
+        "trends_plus_ig_compact": 4.950878549468022,
+        "trends_plus_ig_full": 5.137897110255716
+      },
+      "gain_vs_persistence": {
+        "trends_only": -0.07579755534329213,
+        "trends_plus_ig_posts": -0.09528217910758374,
+        "trends_plus_ig_likes": -0.07706458913085057,
+        "trends_plus_ig_compact": -0.10041437378759399,
+        "trends_plus_ig_full": -0.1419823319589697
+      },
+      "ig_incremental_gain_vs_trends_only": {
+        "posts": -0.01811179405224994,
+        "likes": -0.001177762285539119,
+        "compact": -0.022882389276713377,
+        "full": -0.06152159045812078
+      },
+      "best_model": "IG weekly only (Ridge)"
+    },
+    "4": {
+      "n_train": 182,
+      "n_test": 56,
+      "cutoff_week": "2026-04-19",
+      "models": {
+        "Persistence": {
+          "alpha": NaN
+        },
+        "Trends only (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.293855138462089,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "IG weekly only (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 10.722515915584546,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "Trends + IG posts (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.201332481915868,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "Trends + IG likes (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.31407505959575,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "Trends + IG weekly compact (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.202903731852528,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "Trends + IG weekly full (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.62163423252539,
+          "n_fit": 144,
+          "n_val": 38
+        }
+      },
+      "rmse": {
+        "persistence": 9.045519806590917,
+        "trends_only": 8.884924858733674,
+        "ig_only": 9.032605847248794,
+        "trends_plus_ig_posts": 9.76952221833233,
+        "trends_plus_ig_likes": 8.898976614593906,
+        "trends_plus_ig_compact": 9.834671258955176,
+        "trends_plus_ig_full": 9.933568502205635
+      },
+      "gain_vs_persistence": {
+        "trends_only": 0.017754087248830874,
+        "trends_plus_ig_posts": -0.08003989015798485,
+        "trends_plus_ig_likes": 0.0162006380097951,
+        "trends_plus_ig_compact": -0.0872422446954626,
+        "trends_plus_ig_full": -0.09817552938943885
+      },
+      "ig_incremental_gain_vs_trends_only": {
+        "posts": -0.09956160278937154,
+        "likes": -0.0015815278219735163,
+        "compact": -0.10689413982921003,
+        "full": -0.1180250435591661
+      },
+      "best_model": "Trends only (Ridge)"
+    }
+  },
+  "fritz_hansen": {
+    "observed_weeks": 6,
+    "posts_in_sample": 24.0,
+    "weeks_with_visible_likes": 0,
+    "modelled": false,
+    "reason": "capped 6-week sample; likes hidden; cannot support 80/20 holdout"
+  },
+  "caveats": [
+    "Only 2 of 30 brands have complete weekly IG history; this is a pilot, not a 30-brand social backtest.",
+    "The 27 brands without weekly IG history remain NaN and are excluded from the ablation, not zero-filled.",
+    "Weekly share counts are not publicly available and are never modelled.",
+    "Google Trends is global, not Hong Kong sell-through; results describe attention, not realised demand.",
+    "The single IG snapshot is scale context only and is not a historical feature.",
+    "MEPRA and JURA remain pending_check handles and should be re-verified before refresh."
+  ]
+}

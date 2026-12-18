@@ -1,0 +1,22 @@
+# Core data and scientific stack
+numpy>=2.0
+pandas>=2.2
+scipy>=1.11
+scikit-learn>=1.4
+statsmodels>=0.14
+pyarrow>=15.0
+
+# Gradient boosting and deep learning
+xgboost>=2.0
+lightgbm>=4.0
+torch>=2.2
+
+# Forecasting and change-point detection
+prophet>=1.1
+chronos-forecasting>=2.0
+ruptures>=1.1
+cmdstanpy>=1.2
+
+# Dashboard
+streamlit>=1.36
+plotly>=5.20

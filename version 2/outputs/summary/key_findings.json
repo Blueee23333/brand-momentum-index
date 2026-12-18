@@ -1,0 +1,147 @@
+{
+  "scope": {
+    "brands": 30,
+    "compulsory_brands": [
+      "JELLYCAT",
+      "STANLEY"
+    ],
+    "weeks": 160,
+    "calendar": "2023-11-05 to 2026-11-22 (W-SUN)",
+    "split": "strict chronological 80/20: 128 train / 32 test weeks",
+    "targets": [
+      "h=1 week",
+      "h=4 weeks"
+    ],
+    "data_sources": [
+      "Google Trends weekly search interest (30 brands)",
+      "Instagram public profile snapshot (30 brands, scale context only)",
+      "Instagram weekly aggregate post/like summary (2 complete + 1 capped brand)"
+    ]
+  },
+  "coverage": {
+    "complete_3y": 2,
+    "capped_recent": 1,
+    "none": 27,
+    "brands_complete": [
+      "JELLYCAT",
+      "STANLEY"
+    ],
+    "brands_capped": [
+      "FRITZ HANSEN"
+    ],
+    "shares_publicly_available": false,
+    "partial_week": "2026-11-22"
+  },
+  "main_forecast_best": {
+    "1": {
+      "model": "Chronos-Bolt (pretrained)",
+      "rmse": 11.133170004771758,
+      "mae": 7.675223434612315,
+      "mase": 1.1258412753473828,
+      "gain_vs_persistence": 0.14158731225922327,
+      "direction_accuracy": 0.6072684642438453,
+      "vel_spearman_cs": 0.3759947967383607,
+      "n_obs": 930
+    },
+    "4": {
+      "model": "GRU",
+      "rmse": 14.302645211235838,
+      "mae": 10.766508752423176,
+      "mase": 1.5792869156361091,
+      "gain_vs_persistence": 0.1517136379396825,
+      "direction_accuracy": 0.6254777070063694,
+      "vel_spearman_cs": 0.3815034896660927,
+      "n_obs": 840
+    }
+  },
+  "brand_ranking_top5": [
+    {
+      "brand_name": "JELLYCAT",
+      "bmi": 98.33333333333334,
+      "bucket": "Strong / Accelerating"
+    },
+    {
+      "brand_name": "MAISON DEUX",
+      "bmi": 93.33333333333334,
+      "bucket": "Strong / Accelerating"
+    },
+    {
+      "brand_name": "NADE",
+      "bmi": 86.66666666666667,
+      "bucket": "Strong / Accelerating"
+    },
+    {
+      "brand_name": "VAISSELLE",
+      "bmi": 83.33333333333333,
+      "bucket": "Strong / Accelerating"
+    },
+    {
+      "brand_name": "NUVOLE DI STOFFA",
+      "bmi": 78.33333333333334,
+      "bucket": "Strong / Accelerating"
+    }
+  ],
+  "brand_ranking_bottom5": [
+    {
+      "brand_name": "BARONCELLI",
+      "bmi": 24.166666666666668,
+      "bucket": "Decelerating / Losing"
+    },
+    {
+      "brand_name": "STANLEY",
+      "bmi": 12.5,
+      "bucket": "Underperforming vs peers"
+    },
+    {
+      "brand_name": "KAUFFMANN",
+      "bmi": 10.833333333333334,
+      "bucket": "Underperforming vs peers"
+    },
+    {
+      "brand_name": "JURA",
+      "bmi": 7.5,
+      "bucket": "Underperforming vs peers"
+    },
+    {
+      "brand_name": "HAVILAND",
+      "bmi": 6.666666666666667,
+      "bucket": "Decelerating / Losing"
+    }
+  ],
+  "bucket_counts": {
+    "Decelerating / Losing": 11,
+    "Strong / Accelerating": 9,
+    "Stable / Mid-pack": 6,
+    "Underperforming vs peers": 3,
+    "Early recovery": 1
+  },
+  "ablation": {
+    "1": {
+      "persistence_rmse": 4.4991038534213645,
+      "trends_only_rmse": 4.840124926746289,
+      "ig_only_rmse": 4.47748428733223,
+      "trends_plus_ig_compact_rmse": 4.950878549468022,
+      "trends_plus_ig_full_rmse": 5.137897110255716,
+      "trends_only_gain_vs_persistence": -0.07579755534329213,
+      "ig_compact_incremental_gain_vs_trends": -0.022882389276713377,
+      "ig_full_incremental_gain_vs_trends": -0.06152159045812078,
+      "best_model": "IG weekly only (Ridge)"
+    },
+    "4": {
+      "persistence_rmse": 9.045519806590915,
+      "trends_only_rmse": 8.884924858733674,
+      "ig_only_rmse": 9.032605847248794,
+      "trends_plus_ig_compact_rmse": 9.834671258955176,
+      "trends_plus_ig_full_rmse": 9.933568502205636,
+      "trends_only_gain_vs_persistence": 0.017754087248830652,
+      "ig_compact_incremental_gain_vs_trends": -0.10689413982921003,
+      "ig_full_incremental_gain_vs_trends": -0.11802504355916632,
+      "best_model": "Trends only (Ridge)"
+    }
+  },
+  "headline": {
+    "main_model_strength": "The 30-brand Trends benchmark is competitive: the best h=1 model beats persistence by 14.2%; the best h=4 model by 15.2%.",
+    "ablation_finding": "Weekly IG post/like features do not improve on Trends in the two-brand pilot. At h=1 the IG-only and persistence baselines are effectively tied and beat the trend block; at h=4 trends-only is best, and adding IG features increases error.",
+    "governance": "27 brands have no public weekly IG history and remain NaN; shares are not publicly available; the profile snapshot is scale context only."
+  }
+}
