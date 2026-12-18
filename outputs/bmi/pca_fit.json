@@ -1,0 +1,15 @@
+{
+  "n_train_rows": 3840,
+  "n_rows_total": 4800,
+  "explained_variance_ratio_train": 0.5303559467481628,
+  "loadings_train": {
+    "c_demand": 0.3585,
+    "c_velocity": 0.54,
+    "c_accel": 0.2626,
+    "c_peer": 0.505,
+    "c_shift": 0.5059
+  },
+  "score_min_train": -4.371946255152269,
+  "score_max_train": 4.321996998199011,
+  "cutoff_week": "2026-04-19"
+}

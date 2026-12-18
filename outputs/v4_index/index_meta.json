@@ -1,0 +1,50 @@
+{
+  "as_of": "2026-11-22",
+  "fit_cutoff": "2026-04-12",
+  "n_brands": 30,
+  "index_weeks": 97,
+  "comments_only_brands": [
+    "BANG & OLUFSEN",
+    "KRUG",
+    "MAISON DEUX",
+    "SOPHIE LOU JACOBSEN",
+    "SUITE702",
+    "VAISSELLE"
+  ],
+  "google_trends_loadings": {
+    "mom_4w": 0.34123399029405177,
+    "mom_8w": 0.4981939548172262,
+    "mom_12w": 0.4924041439802322,
+    "level_z": 0.6268176020523556
+  },
+  "google_trends_pc1_variance": 0.4725607434704055,
+  "instagram_loadings": {
+    "ig_eng_mom_4w": 0.36891842718512774,
+    "ig_eng_mom_8w": 0.5362315322258625,
+    "ig_post_mom_8w": 0.46343201193955935,
+    "ig_eng_level_z": 0.6013199715954953
+  },
+  "instagram_pc1_variance": 0.5095489635811169,
+  "corr_gt_vs_ig_score": 0.054000616847379515,
+  "single_pca_pc1_loadings": {
+    "mom_4w": 0.06993367905261563,
+    "mom_8w": 0.15738117183823552,
+    "mom_12w": 0.19941388121297973,
+    "level_z": 0.2032025671256165,
+    "ig_eng_mom_4w": 0.3437507283657005,
+    "ig_eng_mom_8w": 0.514407678304803,
+    "ig_post_mom_8w": 0.44397894499500856,
+    "ig_eng_level_z": 0.556224902021078
+  },
+  "single_pca_variance": [
+    0.26757623268437836,
+    0.22491928417705895
+  ],
+  "image_feature_brands": 15,
+  "test_spearman_index_vs_next8_gt": -0.0029106414534668112,
+  "alerts": {
+    "Stable / mixed": 22,
+    "Losing momentum": 6,
+    "Gaining traction": 2
+  }
+}

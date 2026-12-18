@@ -1,0 +1,31 @@
+brand,season_type,pattern_similarity,novdec_lift_2024_pct,novdec_lift_2025_pct,nov_2026_vs_sepoct_pct,note
+Vaisselle,Regular yearly pattern,0.9,14,5,21,
+Les Pas Petits,Regular yearly pattern,0.74,-1,-3,-7,
+Jellycat,Strong gifting season,0.61,122,64,39,
+Borgo delle Tovaglie,Too sparse to tell,0.57,45,70,391,
+Maison Deux,Regular yearly pattern,0.57,4,5,2,
+Krug,No clear season,0.49,8,1,-3,
+Stanley,No clear season,0.44,18,14,-6,
+USM,No clear season,0.31,2,-6,-7,
+Vitra,No clear season,0.3,9,-1,2,
+Suite702,Too sparse to tell,0.27,275,25,21,
+Riedel,Mild November lift,0.26,21,8,-6,
+Society Limonta,Too sparse to tell,0.22,48,-16,-8,
+ClassiCon,No clear season,0.21,-8,-19,-14,
+Sophie Lou Jacobsen,Too sparse to tell,0.19,0,661,-14,
+Ginori 1735,Mild November lift,0.18,17,23,-13,
+Spextrum,No clear season,0.09,-9,10,-14,
+Catellani & Smith,No clear season,0.09,-10,-15,2,
+Herman Miller,Mild November lift,0.07,19,11,11,
+Case,No clear season,0.05,4,-6,-20,
+Corsi Design,No clear season,0.03,-33,-15,-27,
+Vista Alegre,No clear season,-0.01,0,5,-6,
+Jura,No clear season,-0.02,10,0,-5,
+Mepra,Mild November lift,-0.03,17,31,-28,falling in a month that usually rises
+Fritz Hansen,Mild November lift,-0.06,7,0,-11,
+Tittot,Too sparse to tell,-0.08,-17,50,2,
+Haviland,No clear season,-0.12,11,9,-23,falling in a month that usually rises
+Bang & Olufsen,Mild November lift,-0.16,17,10,-26,falling in a month that usually rises
+House of Capricorn,No clear season,-0.17,9,31,-28,falling in a month that usually rises
+Glas Italia,No clear season,-0.2,7,-4,-27,
+Lange Production,Too sparse to tell,-0.24,-100,70,-84,

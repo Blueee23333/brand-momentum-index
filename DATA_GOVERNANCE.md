@@ -128,6 +128,26 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
   committing them. This project does not claim that collection is endorsed by
   Lane Crawford, Google, or Meta; users are responsible for confirming applicable
   terms and organizational policy before running it.
+- **Governed Instagram aggregate panel & strict `NaN` policy (`src/bmi/`):**
+  The unified pipeline explicitly separates the single collection-time profile
+  snapshot (`data/processed/ig_account_snapshot.csv` — current follower and
+  media counts used strictly as display scale context, never injected into historical
+  time-series features) from the 160-week post/like panel
+  (`data/processed/ig_weekly_summary.csv` and `merged_brand_week.csv`). Missing
+  weekly values are preserved strictly as `NaN` and never coerced to `0`:
+  - `complete_3y` (21 brands): complete 3-year post history with `>=60%` visible
+    like counts; confirmed zero-post weeks are `0`, final partial week (`2026-11-22`)
+    is `NaN`.
+  - `complete_3y_posts_only` (6 brands): complete 3-year post history where like
+    counts are hidden on most posts; weekly post counts are observed while hidden
+    like totals remain `NaN` (and the Two-Stage PCA traction index falls back to
+    comments-only engagement so hidden-like posts do not distort brand series).
+  - `capped_recent` (3 brands — `HAVILAND`, `HOUSE OF CAPRICORN`, `MEPRA`): cached
+    post history begins in late 2024 or early 2025; all pre-window weeks remain
+    `NaN` and are excluded from 80/20 post+like forecasting ablations.
+  - Weekly share counts are not publicly available on Instagram and are flagged
+    `shares_publicly_available=False` across all 4,800 brand-week rows. Automated
+    assertions are recorded in `data/processed/data_quality_report.json`.
 
 The official-account collector uses public Business Discovery through Meta
 Graph API. The separate public-UGC collector uses only documented Instagram

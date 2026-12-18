@@ -1,0 +1,147 @@
+{
+  "n_brands": 30,
+  "lenses": {
+    "deep_multimodal": "PyTorch Autoencoder + bge-m3 caption semantics + SigLIP visual novelty + anchored Google Trends",
+    "causal_trends_bmi": "Scale-free 5-component raw Google Trends percentile (Demand, Velocity, Accel, Peer, CUSUM shift) with tier shrinkage",
+    "balanced_gt_ig_pca": "Two-stage 50/50 PCA combining 4 Google Trends momentum signals + 4 Instagram traction signals"
+  },
+  "pairwise_rank_concordance": {
+    "causal_trends_vs_balanced_pca": {
+      "spearman_rho": 0.5019,
+      "p_value": 0.0047,
+      "n_brands": 30
+    },
+    "deep_multimodal_vs_balanced_pca": {
+      "spearman_rho": -0.2255,
+      "p_value": 0.2486,
+      "n_brands": 28
+    },
+    "deep_multimodal_vs_causal_trends": {
+      "spearman_rho": -0.0914,
+      "p_value": 0.6436,
+      "n_brands": 28
+    },
+    "gt_tscore_vs_causal_trends": {
+      "spearman_rho": 0.7841,
+      "p_value": 0.0,
+      "n_brands": 30
+    }
+  },
+  "consensus_buckets": {
+    "Divergent (Search vs Social Gap)": 10,
+    "Stable Core": 6,
+    "High-Conviction Rising": 5,
+    "High-Conviction Cooling": 5,
+    "Rising (Modality-Led)": 2,
+    "Cooling / Watch": 2
+  },
+  "agreement_distribution": {
+    "Cross-Modal Divergence": 12,
+    "High Consensus": 11,
+    "Moderate Agreement": 7
+  },
+  "top_5_consensus": [
+    {
+      "consensus_rank": 1,
+      "brand_name": "JELLYCAT",
+      "consensus_score": 81.01319710515112,
+      "consensus_action": "High-Conviction Rising",
+      "lens_agreement": "Moderate Agreement",
+      "rank_causal_trends": 1,
+      "rank_balanced_pca": 10,
+      "rank_deep_multimodal": 8
+    },
+    {
+      "consensus_rank": 2,
+      "brand_name": "SUITE702",
+      "consensus_score": 80.84291187739463,
+      "consensus_action": "High-Conviction Rising",
+      "lens_agreement": "High Consensus",
+      "rank_causal_trends": 5,
+      "rank_balanced_pca": 4,
+      "rank_deep_multimodal": 10
+    },
+    {
+      "consensus_rank": 3,
+      "brand_name": "GINORI 1735",
+      "consensus_score": 77.82034908471691,
+      "consensus_action": "High-Conviction Rising",
+      "lens_agreement": "Moderate Agreement",
+      "rank_causal_trends": 4,
+      "rank_balanced_pca": 13,
+      "rank_deep_multimodal": 5
+    },
+    {
+      "consensus_rank": 4,
+      "brand_name": "SOPHIE LOU JACOBSEN",
+      "consensus_score": 77.30949340144743,
+      "consensus_action": "High-Conviction Rising",
+      "lens_agreement": "High Consensus",
+      "rank_causal_trends": 6,
+      "rank_balanced_pca": 5,
+      "rank_deep_multimodal": 11
+    },
+    {
+      "consensus_rank": 5,
+      "brand_name": "VAISSELLE",
+      "consensus_score": 74.75521498510004,
+      "consensus_action": "High-Conviction Rising",
+      "lens_agreement": "Moderate Agreement",
+      "rank_causal_trends": 3,
+      "rank_balanced_pca": 7,
+      "rank_deep_multimodal": 14
+    }
+  ],
+  "bottom_5_consensus": [
+    {
+      "consensus_rank": 26,
+      "brand_name": "RIEDEL",
+      "consensus_score": 26.60706683695189,
+      "consensus_action": "High-Conviction Cooling",
+      "lens_agreement": "Moderate Agreement",
+      "rank_causal_trends": 23,
+      "rank_balanced_pca": 16,
+      "rank_deep_multimodal": 26
+    },
+    {
+      "consensus_rank": 27,
+      "brand_name": "JURA",
+      "consensus_score": 25.244785014899957,
+      "consensus_action": "High-Conviction Cooling",
+      "lens_agreement": "Moderate Agreement",
+      "rank_causal_trends": 29,
+      "rank_balanced_pca": 23,
+      "rank_deep_multimodal": 15
+    },
+    {
+      "consensus_rank": 28,
+      "brand_name": "VISTA ALEGRE",
+      "consensus_score": 23.243933588761177,
+      "consensus_action": "High-Conviction Cooling",
+      "lens_agreement": "High Consensus",
+      "rank_causal_trends": 25,
+      "rank_balanced_pca": 18,
+      "rank_deep_multimodal": 25
+    },
+    {
+      "consensus_rank": 29,
+      "brand_name": "LANGE PRODUCTION",
+      "consensus_score": 15.368241805023414,
+      "consensus_action": "High-Conviction Cooling",
+      "lens_agreement": "High Consensus",
+      "rank_causal_trends": 22,
+      "rank_balanced_pca": 30,
+      "rank_deep_multimodal": 23
+    },
+    {
+      "consensus_rank": 30,
+      "brand_name": "CORSI DESIGN",
+      "consensus_score": 6.896551724137931,
+      "consensus_action": "High-Conviction Cooling",
+      "lens_agreement": "High Consensus",
+      "rank_causal_trends": 27,
+      "rank_balanced_pca": 29,
+      "rank_deep_multimodal": null
+    }
+  ]
+}

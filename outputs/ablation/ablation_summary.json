@@ -1,0 +1,330 @@
+{
+  "scope": {
+    "brands_modelled": [
+      "JELLYCAT",
+      "STANLEY"
+    ],
+    "n_brands_modelled": 2,
+    "target": "Google Trends search interest at h weeks ahead",
+    "split": "strict chronological 80/20 (128 train / 32 test weeks)",
+    "no_imputation": true
+  },
+  "horizons": {
+    "1": {
+      "n_train": 188,
+      "n_test": 62,
+      "cutoff_week": "2026-04-19",
+      "models": {
+        "Persistence": {
+          "alpha": NaN
+        },
+        "Trends only (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.27718969907317,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "IG weekly only (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.445707180450319,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "Trends + IG posts (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.273463645928772,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "Trends + IG likes (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.304168107888642,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "Trends + IG weekly compact (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.3034924979725195,
+          "n_fit": 150,
+          "n_val": 38
+        },
+        "Trends + IG weekly full (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 4.49342078993296,
+          "n_fit": 150,
+          "n_val": 38
+        }
+      },
+      "rmse": {
+        "persistence": 4.4991038534213645,
+        "trends_only": 4.854607543010534,
+        "ig_only": 4.47748428733223,
+        "trends_plus_ig_posts": 4.9413604989662145,
+        "trends_plus_ig_likes": 4.862422118090468,
+        "trends_plus_ig_compact": 4.966048828621944,
+        "trends_plus_ig_full": 5.157396558106
+      },
+      "gain_vs_persistence": {
+        "trends_only": -0.07901655555668596,
+        "trends_plus_ig_posts": -0.09829883015670648,
+        "trends_plus_ig_likes": -0.08075347369294805,
+        "trends_plus_ig_compact": -0.10378621841447133,
+        "trends_plus_ig_full": -0.1463164056957773
+      },
+      "ig_incremental_gain_vs_trends_only": {
+        "posts": -0.017870230536057186,
+        "likes": -0.001609723342350211,
+        "compact": -0.02295577647092384,
+        "full": -0.06237147131108656
+      },
+      "best_model": "IG weekly only (Ridge)"
+    },
+    "4": {
+      "n_train": 182,
+      "n_test": 56,
+      "cutoff_week": "2026-04-19",
+      "models": {
+        "Persistence": {
+          "alpha": NaN
+        },
+        "Trends only (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.224345950599947,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "IG weekly only (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 10.722515915584546,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "Trends + IG posts (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.124227258381236,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "Trends + IG likes (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.246120691560886,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "Trends + IG weekly compact (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.126994623831036,
+          "n_fit": 144,
+          "n_val": 38
+        },
+        "Trends + IG weekly full (Ridge)": {
+          "alpha": 100.0,
+          "alpha_validation_rmse": 8.546609744861309,
+          "n_fit": 144,
+          "n_val": 38
+        }
+      },
+      "rmse": {
+        "persistence": 9.045519806590917,
+        "trends_only": 8.915006059091041,
+        "ig_only": 9.032605847248794,
+        "trends_plus_ig_posts": 9.781476650107443,
+        "trends_plus_ig_likes": 8.928866295037437,
+        "trends_plus_ig_compact": 9.850298233689188,
+        "trends_plus_ig_full": 9.946582867434715
+      },
+      "gain_vs_persistence": {
+        "trends_only": 0.014428551403400713,
+        "trends_plus_ig_posts": -0.08136147609563338,
+        "trends_plus_ig_likes": 0.012896275067407537,
+        "trends_plus_ig_compact": -0.0889698374782042,
+        "trends_plus_ig_full": -0.09961429305447411
+      },
+      "ig_incremental_gain_vs_trends_only": {
+        "posts": -0.09719237264374292,
+        "likes": -0.0015547085279052908,
+        "compact": -0.10491211878026552,
+        "full": -0.11571240686838657
+      },
+      "best_model": "Trends only (Ridge)"
+    }
+  },
+  "complete_3y_subset_ablation": {
+    "scope": {
+      "brands_modelled": [
+        "BORGO DELLE TOVAGLIE",
+        "CASE",
+        "CATELLANI & SMITH",
+        "CLASSICON",
+        "CORSI DESIGN",
+        "FRITZ HANSEN",
+        "GINORI 1735",
+        "GLAS ITALIA",
+        "HERMAN MILLER",
+        "JELLYCAT",
+        "JURA",
+        "LANGE PRODUCTION",
+        "LES PAS PETITS",
+        "RIEDEL",
+        "SOCIETY LIMONTA",
+        "SPEXTRUM",
+        "STANLEY",
+        "TITTOT",
+        "USM",
+        "VISTA ALEGRE",
+        "VITRA"
+      ],
+      "n_brands_modelled": 21,
+      "target": "Google Trends search interest at h weeks ahead",
+      "split": "strict chronological 80/20 (128 train / 32 test weeks)",
+      "no_imputation": true
+    },
+    "horizons": {
+      "1": {
+        "n_train": 1834,
+        "n_test": 607,
+        "cutoff_week": "2026-04-19",
+        "models": {
+          "Persistence": {
+            "alpha": NaN
+          },
+          "Trends only (Ridge)": {
+            "alpha": 100.0,
+            "alpha_validation_rmse": 14.005891804412693,
+            "n_fit": 1446,
+            "n_val": 388
+          },
+          "IG weekly only (Ridge)": {
+            "alpha": 100.0,
+            "alpha_validation_rmse": 15.986371677789915,
+            "n_fit": 1446,
+            "n_val": 388
+          },
+          "Trends + IG posts (Ridge)": {
+            "alpha": 100.0,
+            "alpha_validation_rmse": 13.997353598434731,
+            "n_fit": 1446,
+            "n_val": 388
+          },
+          "Trends + IG likes (Ridge)": {
+            "alpha": 100.0,
+            "alpha_validation_rmse": 14.008353197921869,
+            "n_fit": 1446,
+            "n_val": 388
+          },
+          "Trends + IG weekly compact (Ridge)": {
+            "alpha": 100.0,
+            "alpha_validation_rmse": 14.001019978644083,
+            "n_fit": 1446,
+            "n_val": 388
+          },
+          "Trends + IG weekly full (Ridge)": {
+            "alpha": 100.0,
+            "alpha_validation_rmse": 13.99482527024432,
+            "n_fit": 1446,
+            "n_val": 388
+          }
+        },
+        "rmse": {
+          "persistence": 14.85348543790434,
+          "trends_only": 13.969063251585043,
+          "ig_only": 14.866263388450866,
+          "trends_plus_ig_posts": 13.963366492306013,
+          "trends_plus_ig_likes": 13.973270131797344,
+          "trends_plus_ig_compact": 13.968927137756486,
+          "trends_plus_ig_full": 13.994093744220564
+        },
+        "gain_vs_persistence": {
+          "trends_only": 0.059543074251270034,
+          "trends_plus_ig_posts": 0.05992660438652653,
+          "trends_plus_ig_likes": 0.059259849130143594,
+          "trends_plus_ig_compact": 0.05955223801482745,
+          "trends_plus_ig_full": 0.05785791471479884
+        },
+        "ig_incremental_gain_vs_trends_only": {
+          "posts": 0.00040781254808786027,
+          "likes": -0.00030115693060683846,
+          "compact": 9.743948187868057e-06,
+          "full": -0.0017918519076560724
+        },
+        "best_model": "Trends + IG posts (Ridge)"
+      },
+      "4": {
+        "n_train": 1771,
+        "n_test": 548,
+        "cutoff_week": "2026-04-19",
+        "models": {
+          "Persistence": {
+            "alpha": NaN
+          },
+          "Trends only (Ridge)": {
+            "alpha": 10.0,
+            "alpha_validation_rmse": 16.229463305448437,
+            "n_fit": 1386,
+            "n_val": 385
+          },
+          "IG weekly only (Ridge)": {
+            "alpha": 100.0,
+            "alpha_validation_rmse": 20.247843641344573,
+            "n_fit": 1386,
+            "n_val": 385
+          },
+          "Trends + IG posts (Ridge)": {
+            "alpha": 10.0,
+            "alpha_validation_rmse": 16.232649534680153,
+            "n_fit": 1386,
+            "n_val": 385
+          },
+          "Trends + IG likes (Ridge)": {
+            "alpha": 10.0,
+            "alpha_validation_rmse": 16.230745758580227,
+            "n_fit": 1386,
+            "n_val": 385
+          },
+          "Trends + IG weekly compact (Ridge)": {
+            "alpha": 10.0,
+            "alpha_validation_rmse": 16.233327263225213,
+            "n_fit": 1386,
+            "n_val": 385
+          },
+          "Trends + IG weekly full (Ridge)": {
+            "alpha": 10.0,
+            "alpha_validation_rmse": 16.20747846428486,
+            "n_fit": 1386,
+            "n_val": 385
+          }
+        },
+        "rmse": {
+          "persistence": 16.76593914245388,
+          "trends_only": 19.50050528900648,
+          "ig_only": 17.084491991355097,
+          "trends_plus_ig_posts": 19.50321199758388,
+          "trends_plus_ig_likes": 19.50772752623235,
+          "trends_plus_ig_compact": 19.515269783754754,
+          "trends_plus_ig_full": 19.44163414666658
+        },
+        "gain_vs_persistence": {
+          "trends_only": -0.1631024736114104,
+          "trends_plus_ig_posts": -0.1632639145276873,
+          "trends_plus_ig_likes": -0.1635332420380704,
+          "trends_plus_ig_compact": -0.16398309799056543,
+          "trends_plus_ig_full": -0.1595911199174902
+        },
+        "ig_incremental_gain_vs_trends_only": {
+          "posts": -0.00013880197139948258,
+          "likes": -0.00037036154288494494,
+          "compact": -0.0007571339577849834,
+          "full": 0.0030189547125780702
+        },
+        "best_model": "Persistence"
+      }
+    }
+  },
+  "caveats": [
+    "21 of 30 brands have complete 3-year visible-likes IG history; both the compulsory 2-brand benchmark (JELLYCAT, STANLEY) and the 21-brand subset are evaluated.",
+    "Brands with hidden likes or capped recent windows preserve missing values as NaN and are never zero-filled.",
+    "Weekly share counts are not publicly available and are never modelled.",
+    "Google Trends is global, not Hong Kong sell-through; results describe attention, not realised demand.",
+    "The single IG profile snapshot is scale context only and is not a historical feature."
+  ]
+}

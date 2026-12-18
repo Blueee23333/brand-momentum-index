@@ -1,0 +1,31 @@
+brand_name,ig_coverage_class,weekly_ig_status,weekly_ig_warning,followers_count,total_posts_count,likes_visibility
+JELLYCAT,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,3526664.0,863,visible
+MAISON DEUX,complete_3y_posts_only,Complete 3-year posts (likes hidden -> NaN),Complete 3-year post counts; hidden likes kept as NaN.,74025.0,2972,hidden
+VAISSELLE,complete_3y_posts_only,Complete 3-year posts (likes hidden -> NaN),Complete 3-year post counts; hidden likes kept as NaN.,96482.0,298,partial_hidden
+GINORI 1735,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,402458.0,2044,visible
+SUITE702,complete_3y_posts_only,Complete 3-year posts (likes hidden -> NaN),Complete 3-year post counts; hidden likes kept as NaN.,51974.0,1344,hidden
+SOPHIE LOU JACOBSEN,complete_3y_posts_only,Complete 3-year posts (likes hidden -> NaN),Complete 3-year post counts; hidden likes kept as NaN.,95881.0,1341,partial_hidden
+LES PAS PETITS,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,40067.0,1520,visible
+CATELLANI & SMITH,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,64158.0,300,visible
+VITRA,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,1338641.0,674,visible
+TITTOT,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,1097.0,231,visible
+CLASSICON,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,52861.0,278,visible
+FRITZ HANSEN,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,808106.0,3872,visible
+USM,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,443056.0,2046,visible
+BORGO DELLE TOVAGLIE,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,124706.0,445,visible
+KRUG,complete_3y_posts_only,Complete 3-year posts (likes hidden -> NaN),Complete 3-year post counts; hidden likes kept as NaN.,267903.0,688,partial_hidden
+SOCIETY LIMONTA,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,55069.0,1712,visible
+HERMAN MILLER,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,604131.0,393,visible
+GLAS ITALIA,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,132464.0,366,visible
+MEPRA,capped_recent,Capped recent post window (pre-window -> NaN),Capped recent window; pre-window weeks kept as NaN; excluded from 80/20 post+like ablation.,10808.0,147,visible
+SPEXTRUM,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,5808.0,617,visible
+BANG & OLUFSEN,complete_3y_posts_only,Complete 3-year posts (likes hidden -> NaN),Complete 3-year post counts; hidden likes kept as NaN.,692584.0,792,hidden
+LANGE PRODUCTION,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,4751.0,752,visible
+RIEDEL,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,248627.0,766,visible
+HOUSE OF CAPRICORN,capped_recent,Capped recent post window (pre-window -> NaN),Capped recent window; pre-window weeks kept as NaN; excluded from 80/20 post+like ablation.,17106.0,92,visible
+VISTA ALEGRE,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,368467.0,3783,visible
+CASE,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,21075.0,1536,visible
+CORSI DESIGN,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,18460.0,781,visible
+STANLEY,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,1729514.0,2494,visible
+JURA,complete_3y,Complete 3-year weekly history (posts + likes),Complete 3-year weekly post & like history; eligible for post+like ablation.,52027.0,140,visible
+HAVILAND,capped_recent,Capped recent post window (pre-window -> NaN),Capped recent window; pre-window weeks kept as NaN; excluded from 80/20 post+like ablation.,29611.0,196,visible

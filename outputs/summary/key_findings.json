@@ -1,0 +1,177 @@
+{
+  "scope": {
+    "brands": 30,
+    "compulsory_brands": [
+      "JELLYCAT",
+      "STANLEY"
+    ],
+    "weeks": 160,
+    "calendar": "2023-11-05 to 2026-11-22 (W-SUN)",
+    "split": "strict chronological 80/20: 128 train / 32 test weeks",
+    "targets": [
+      "h=1 week",
+      "h=4 weeks"
+    ],
+    "data_sources": [
+      "Google Trends weekly search interest (30 brands)",
+      "Instagram public profile snapshot (30 brands, scale context only)",
+      "Instagram weekly aggregate post/like summary (2 complete + 1 capped brand)"
+    ]
+  },
+  "coverage": {
+    "complete_3y": 21,
+    "complete_3y_posts_only": 6,
+    "capped_recent": 3,
+    "none": 0,
+    "brands_complete": [
+      "JELLYCAT",
+      "GINORI 1735",
+      "LES PAS PETITS",
+      "CATELLANI & SMITH",
+      "VITRA",
+      "TITTOT",
+      "CLASSICON",
+      "FRITZ HANSEN",
+      "USM",
+      "BORGO DELLE TOVAGLIE",
+      "SOCIETY LIMONTA",
+      "HERMAN MILLER",
+      "GLAS ITALIA",
+      "SPEXTRUM",
+      "LANGE PRODUCTION",
+      "RIEDEL",
+      "VISTA ALEGRE",
+      "CASE",
+      "CORSI DESIGN",
+      "STANLEY",
+      "JURA"
+    ],
+    "brands_posts_only": [
+      "MAISON DEUX",
+      "VAISSELLE",
+      "SUITE702",
+      "SOPHIE LOU JACOBSEN",
+      "KRUG",
+      "BANG & OLUFSEN"
+    ],
+    "brands_capped": [
+      "MEPRA",
+      "HOUSE OF CAPRICORN",
+      "HAVILAND"
+    ],
+    "shares_publicly_available": false,
+    "partial_week": "2026-11-22"
+  },
+  "main_forecast_best": {
+    "1": {
+      "model": "Chronos-Bolt (pretrained)",
+      "rmse": 14.484306510716946,
+      "mae": 9.427266191667126,
+      "mase": 1.1815870843559364,
+      "gain_vs_persistence": 0.1298287627758411,
+      "direction_accuracy": 0.6114352392065344,
+      "vel_spearman_cs": 0.38920036275010694,
+      "n_obs": 930
+    },
+    "4": {
+      "model": "LightGBM",
+      "rmse": 17.335308416225644,
+      "mae": 12.501384324801094,
+      "mase": 1.566888422840061,
+      "gain_vs_persistence": 0.15893142287672613,
+      "direction_accuracy": 0.6392405063291139,
+      "vel_spearman_cs": 0.4116387197156457,
+      "n_obs": 840
+    }
+  },
+  "brand_ranking_top5": [
+    {
+      "brand_name": "JELLYCAT",
+      "bmi": 98.33333333333334,
+      "bucket": "Strong / Accelerating"
+    },
+    {
+      "brand_name": "MAISON DEUX",
+      "bmi": 93.33333333333334,
+      "bucket": "Strong / Accelerating"
+    },
+    {
+      "brand_name": "VAISSELLE",
+      "bmi": 82.5,
+      "bucket": "Strong / Accelerating"
+    },
+    {
+      "brand_name": "GINORI 1735",
+      "bmi": 81.66666666666667,
+      "bucket": "Stable / Mid-pack"
+    },
+    {
+      "brand_name": "SUITE702",
+      "bmi": 80.83333333333331,
+      "bucket": "Strong / Accelerating"
+    }
+  ],
+  "brand_ranking_bottom5": [
+    {
+      "brand_name": "CASE",
+      "bmi": 22.5,
+      "bucket": "Decelerating / Losing"
+    },
+    {
+      "brand_name": "CORSI DESIGN",
+      "bmi": 21.666666666666668,
+      "bucket": "Decelerating / Losing"
+    },
+    {
+      "brand_name": "STANLEY",
+      "bmi": 11.666666666666666,
+      "bucket": "Underperforming vs peers"
+    },
+    {
+      "brand_name": "JURA",
+      "bmi": 6.666666666666667,
+      "bucket": "Underperforming vs peers"
+    },
+    {
+      "brand_name": "HAVILAND",
+      "bmi": 5.0,
+      "bucket": "Decelerating / Losing"
+    }
+  ],
+  "bucket_counts": {
+    "Decelerating / Losing": 12,
+    "Strong / Accelerating": 8,
+    "Stable / Mid-pack": 6,
+    "Underperforming vs peers": 3,
+    "Early recovery": 1
+  },
+  "ablation": {
+    "1": {
+      "persistence_rmse": 4.4991038534213645,
+      "trends_only_rmse": 4.854607543010534,
+      "ig_only_rmse": 4.47748428733223,
+      "trends_plus_ig_compact_rmse": 4.966048828621944,
+      "trends_plus_ig_full_rmse": 5.157396558106,
+      "trends_only_gain_vs_persistence": -0.07901655555668596,
+      "ig_compact_incremental_gain_vs_trends": -0.02295577647092384,
+      "ig_full_incremental_gain_vs_trends": -0.06237147131108656,
+      "best_model": "IG weekly only (Ridge)"
+    },
+    "4": {
+      "persistence_rmse": 9.045519806590917,
+      "trends_only_rmse": 8.915006059091041,
+      "ig_only_rmse": 9.032605847248794,
+      "trends_plus_ig_compact_rmse": 9.850298233689188,
+      "trends_plus_ig_full_rmse": 9.946582867434715,
+      "trends_only_gain_vs_persistence": 0.014428551403400713,
+      "ig_compact_incremental_gain_vs_trends": -0.10491211878026552,
+      "ig_full_incremental_gain_vs_trends": -0.11571240686838657,
+      "best_model": "Trends only (Ridge)"
+    }
+  },
+  "headline": {
+    "main_model_strength": "The 30-brand Trends benchmark is competitive: the best h=1 model beats persistence by 13.0%; the best h=4 model by 15.9%.",
+    "ablation_finding": "Weekly IG post/like features do not improve future search-level RMSE over Trends-only Ridge on either the compulsory 2-brand benchmark (JELLYCAT, STANLEY) or the 21-brand complete_3y subset.",
+    "governance": "21 brands have complete 3-year post+like history, 6 have complete posts with hidden likes (NaN), and 3 have capped recent windows (pre-window NaN)."
+  }
+}

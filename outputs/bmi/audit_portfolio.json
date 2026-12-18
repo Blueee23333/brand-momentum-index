@@ -1,0 +1,33 @@
+{
+  "n_brands": 30,
+  "n_weeks": 160,
+  "start": "2023-11-05",
+  "end": "2026-11-22",
+  "mean_pairwise_corr": 0.29727540306508404,
+  "max_pairwise_corr": 0.8730826653344934,
+  "top_pairs": [
+    {
+      "pair": "CASE / HOUSE OF CAPRICORN",
+      "corr": 0.873
+    },
+    {
+      "pair": "MAISON DEUX / LES PAS PETITS",
+      "corr": 0.861
+    },
+    {
+      "pair": "CASE / GINORI 1735",
+      "corr": 0.836
+    },
+    {
+      "pair": "LANGE PRODUCTION / HOUSE OF CAPRICORN",
+      "corr": 0.829
+    },
+    {
+      "pair": "HERMAN MILLER / MEPRA",
+      "corr": 0.826
+    }
+  ],
+  "weeks_with_any_zero": 0.9375,
+  "brand_weeks_zero_share": 0.09333333333333334,
+  "all_brands_self_normalised": true
+}
