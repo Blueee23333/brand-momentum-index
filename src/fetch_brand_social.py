@@ -80,6 +80,14 @@ def normalize_brand_name(value: object) -> str:
     return re.sub(r"\s+", " ", re.sub(r"\s+NEW$", "", str(value).strip(), flags=re.IGNORECASE)).upper()
 
 
+def is_verified_status(value: object) -> bool:
+    return str(value).strip().casefold() in {"manually_verified", "verified"}
+
+
+def is_no_account_status(value: object) -> bool:
+    return str(value).strip().casefold() in {"no_ig_account", "no_official_account"}
+
+
 def normalize_media_url(value: object) -> str:
     url = str(value or "").strip()
     parsed = urlparse(url)
@@ -357,6 +365,58 @@ def load_brand_cache(path: Path) -> dict[str, Any]:
     return payload
 
 
+def write_posts_frame(posts: list[dict[str, Any]], output: Path) -> pd.DataFrame:
+    """Normalize collected post records and write the clean parquet."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    frame = pd.DataFrame(posts, columns=POST_COLUMNS)
+    if not frame.empty:
+        frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
+        frame["like_count"] = pd.to_numeric(frame["like_count"], errors="coerce")
+        frame["comments_count"] = pd.to_numeric(frame["comments_count"], errors="coerce")
+        frame["followers_count"] = pd.to_numeric(frame["followers_count"], errors="coerce")
+        frame = frame.dropna(subset=["timestamp"])
+        frame = frame.drop_duplicates(["brand_name", "timestamp", "media_url", "caption"])
+    frame.to_parquet(output, index=False)
+    print(f"Saved {len(frame)} brand-owned public posts to {output}")
+    print(
+        "Excluded fields: post IDs, account usernames, permalinks, comments, "
+        "commenter data, and pagination cursors."
+    )
+    return frame
+
+
+def rebuild_from_cache(handles: pd.DataFrame, output: Path) -> pd.DataFrame:
+    """Rebuild the clean parquet from existing caches for the current roster only.
+
+    The clean parquet is a derived artifact. When the roster or the cache changes,
+    it must be regenerated; otherwise it silently keeps brands from an older
+    roster and drops brands collected after it was last written.
+    """
+    posts: list[dict[str, Any]] = []
+    used: list[str] = []
+    missing: list[str] = []
+    for row in handles.to_dict(orient="records"):
+        brand = normalize_brand_name(row["brand_name"])
+        path = cache_file(brand)
+        if not path.is_file():
+            missing.append(brand)
+            continue
+        payload = load_brand_cache(path)
+        if payload.get("collection_skipped"):
+            missing.append(brand)
+            continue
+        posts.extend(payload["posts"])
+        used.append(brand)
+    frame = write_posts_frame(posts, output)
+    print(f"Rebuilt from cache: {len(used)} brands, {len(frame)} posts.")
+    if missing:
+        print(
+            f"No usable cache for {len(missing)} roster brands: "
+            f"{', '.join(sorted(missing))}"
+        )
+    return frame
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--handles", type=Path, default=HANDLES_PATH)
@@ -370,6 +430,14 @@ def main() -> None:
         help="Seconds to wait after Meta application-limit responses (default: 3600).",
     )
     parser.add_argument("--refresh", action="store_true", help="Refresh existing per-brand caches.")
+    parser.add_argument(
+        "--rebuild-from-cache",
+        action="store_true",
+        help=(
+            "Rebuild the clean parquet from existing per-brand caches without any "
+            "API calls; roster brands without a cache file are reported and skipped."
+        ),
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     load_dotenv()
@@ -379,6 +447,10 @@ def main() -> None:
     required = {"brand_name", "instagram_handle", "verified_status"}
     if not required.issubset(handles.columns):
         raise ValueError(f"{args.handles} must contain columns {sorted(required)}")
+
+    if args.rebuild_from_cache:
+        rebuild_from_cache(handles, args.output)
+        return
 
     token = os.getenv("INSTAGRAM_ACCESS_TOKEN") or os.getenv("META_ACCESS_TOKEN")
     account_id = os.getenv("IG_BUSINESS_ACCOUNT_ID") or os.getenv("IG_USER_ID")
@@ -397,13 +469,13 @@ def main() -> None:
             brand = normalize_brand_name(row["brand_name"])
             handle = row["instagram_handle"].strip()
             status = row["verified_status"].strip()
-            if status == "no_ig_account":
+            if is_no_account_status(status):
                 LOG.info("Skipping %s: marked no_ig_account.", brand)
                 continue
             if not handle:
                 LOG.warning("No handle for %s; skipping pending manual verification.", brand)
                 continue
-            if status != "manually_verified":
+            if not is_verified_status(status):
                 LOG.warning(
                     "Handle for %s is not manually verified; skipping API collection.",
                     brand,
@@ -470,21 +542,7 @@ def main() -> None:
                 continue
             posts.extend(response["posts"])
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    frame = pd.DataFrame(posts, columns=POST_COLUMNS)
-    if not frame.empty:
-        frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
-        frame["like_count"] = pd.to_numeric(frame["like_count"], errors="coerce")
-        frame["comments_count"] = pd.to_numeric(frame["comments_count"], errors="coerce")
-        frame["followers_count"] = pd.to_numeric(frame["followers_count"], errors="coerce")
-        frame = frame.dropna(subset=["timestamp"])
-        frame = frame.drop_duplicates(["brand_name", "timestamp", "media_url", "caption"])
-    frame.to_parquet(args.output, index=False)
-    print(f"Saved {len(frame)} brand-owned public posts to {args.output}")
-    print(
-        "Excluded fields: post IDs, account usernames, permalinks, comments, "
-        "commenter data, and pagination cursors."
-    )
+    write_posts_frame(posts, args.output)
 
 
 if __name__ == "__main__":

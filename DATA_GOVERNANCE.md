@@ -6,10 +6,15 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
 - **Scope:** The Lane Crawford public Home & Lifestyle brand directory and public,
   weekly Google Trends interest values for brand/category search terms.
 - **Current snapshot limits:** The saved 30-brand Trends panel is global, not
-  Hong Kong-specific. The current social extract contains 2,034 brand-owned
-  Instagram posts from 17 of 30 brands; only 6.75% of the 30-by-160 weekly
-  brand rows contain a post. The social signal represents brand publishing
-  activity, not consumer-side conversation. The current 12-week Chronos output is an
+  Hong Kong-specific. The local Instagram cache has 31 files and 8,585 records;
+  17 of those brand names match the current roster. The cleaned post file is a
+  derived artifact and must be rebuilt from cache whenever the roster or cache
+  changes: an earlier stale build held only 1,264 current-roster records across
+  three brands plus 770 records from a previous roster. After rebuilding, it
+  holds 6,400 records for 17 roster brands (1,933 of 4,800 weekly brand rows,
+  or 40.27% active brand-weeks). The remaining 13 roster brands have
+  no usable cache. Social signals measure brand publishing activity, not
+  consumer-side conversation. The current 12-week Chronos output is an
   explicitly marked persistence fallback, not a validated forecast.
 - **No personal data:** The collectors do not request, store, or analyze personal
   profiles, account data, comments, or other personally identifiable information
@@ -27,7 +32,8 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
 - **Handle review:** Public search and prior project rosters may populate
   `suggested_review` candidates only. A person must verify the official account
   and set `verified_status` to `manually_verified` before collection; suggestions
-  are never treated as approval.
+  are never treated as approval. The collector also accepts `verified` as an
+  equivalent explicit approval label for manually curated handle tables.
 - **Backtest leakage control:** The Step 3 backtest cutoff is 52 weeks before the
   final Trends week. Backtest feature scalers and the forecasting model are fit
   only on samples whose target window ends on or before that cutoff. Held-out
@@ -41,12 +47,32 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
   weeks; social-derived scores and alerts are marked unavailable for weeks with
   no observed posts. Forecast outputs retain fallback status and must not be
   described as predictive lift. The watchlist reports recent social coverage and
-  does not assign a driving-signal attribution unless a model estimates it.
-- **Search anchor validation:** Before publishing a newly anchored Trends matrix,
-  the collector checks that anchor calibration did not turn an individually
-  observed nonzero brand series into an all-zero series. A failed check stops
-  output generation for review rather than silently treating the series as no
-  search interest.
+  reports the largest standardized observed 4-week signal shift separately
+  from the forecast. This descriptive comparison is not causal attribution.
+- **Search anchor validation:** When a batched comparison loses active weeks
+  that were present in a brand's individual Trends series, the collector retries
+  the brand pairwise against its own and alternate tier anchors and retains the
+  comparison with the most active weeks. If observed activity still becomes
+  all-zero, generation stops rather than silently treating it as no search
+  interest. The 2026-11-22 refresh has nonzero anchored series for all 30 brands;
+  two retain fewer active weeks than their individual series, so calibration
+  remains an approximation and ambiguous queries still need review.
+- **Derived-artifact rebuild:** `brand_posts_clean.parquet` and the weekly
+  feature panel are derived from the per-brand caches and the frozen roster.
+  Rebuild them with `python src/fetch_brand_social.py --rebuild-from-cache`
+  (no API calls) and then `python src/extract_multimodal_features.py --offline-cache`
+  (or `python src/extract_multimodal_features.py --cache-images-only` first if
+  new media URLs need caching) after any roster or cache change. Never treat a
+  stale derived file as the current collection: it can silently retain brands
+  from an older roster and omit brands collected later.
+- **Shareable Instagram metrics export:**
+  `data/processed/instagram_brand_post_metrics.csv` contains available
+  brand-owned post timestamps, engagement counts, media type, follower-count
+  snapshot, and cache collection time for records whose brand names match the
+  current roster. It deliberately excludes captions, media URLs, account and
+  post identifiers, and images. Raw per-account JSON caches and downloaded
+  images stay local and are excluded from Git; follower counts are collection-
+  time snapshots, not historical counts for the post date.
 - **Access and rate limits:** Use normal public pages and documented/public
   interfaces only. Trends requests are cached, separated by a randomized
   5–8-second delay, and retried with exponential backoff. The overnight runner

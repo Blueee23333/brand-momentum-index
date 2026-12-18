@@ -389,7 +389,10 @@ def main() -> None:
         search_disabled = False
         with requests.Session() as session:
             for index, row in mapping.iterrows():
-                if row["instagram_handle"] or row["verified_status"] == "manually_verified":
+                if row["instagram_handle"] or row["verified_status"] in {
+                    "manually_verified",
+                    "verified",
+                }:
                     continue
                 brand = str(row["brand_name"])
                 candidate = None

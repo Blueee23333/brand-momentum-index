@@ -564,12 +564,22 @@ with tab_watchlist:
         )
         st.plotly_chart(plot_alert_distribution(watchlist), use_container_width=True)
 
-        driver_counts = watchlist["top_driving_signal"].fillna("Search").value_counts()
-        driver = driver_counts.idxmax() if not driver_counts.empty else "Search"
+        signal_labels = (
+            watchlist["top_driving_signal"]
+            .fillna("Insufficient signal history")
+            .astype(str)
+            .str.replace(r" \((?:rising|falling)\)$", "", regex=True)
+        )
+        signal_counts = signal_labels[
+            ~signal_labels.isin(
+                ["No material signal shift", "Insufficient signal history"]
+            )
+        ].value_counts()
+        driver = signal_counts.index[0] if not signal_counts.empty else "No clear shift"
         st.markdown(
-            f'<div class="kpi-card"><div class="kpi-label">Dominant driver</div>'
+            f'<div class="kpi-card"><div class="kpi-label">Largest observed signal shift</div>'
             f'<div class="kpi-value" style="font-size:29px">{driver}</div>'
-            f'<div class="kpi-detail">{int(driver_counts.iloc[0]) if not driver_counts.empty else 0} brands; attribution is not estimated</div></div>',
+            f'<div class="kpi-detail">{int(signal_counts.iloc[0]) if not signal_counts.empty else 0} brands; standardized recent change, not causal or forecast attribution</div></div>',
             unsafe_allow_html=True,
         )
 
@@ -612,6 +622,7 @@ with tab_watchlist:
             "deep_index",
             "alert",
             "top_driving_signal",
+            "top_driving_signal_change_z",
             "social_coverage_12w",
             "forecast_status",
         ]
@@ -626,7 +637,8 @@ with tab_watchlist:
             "forecast_velocity_12w": "12-week velocity / week",
             "deep_index": "Momentum",
             "alert": "Alert",
-            "top_driving_signal": "Driving signal",
+            "top_driving_signal": "Largest observed signal shift",
+            "top_driving_signal_change_z": "Signal shift (historical SDs)",
             "social_coverage_12w": "Social coverage (12w)",
             "forecast_status": "Forecast status",
         }
@@ -644,6 +656,7 @@ with tab_watchlist:
             "12-week forecast": st.column_config.NumberColumn(format="%.2f"),
             "12-week change": st.column_config.NumberColumn(format="+%.2f"),
             "12-week velocity / week": st.column_config.NumberColumn(format="+%.3f"),
+            "Signal shift (historical SDs)": st.column_config.NumberColumn(format="+.2f"),
             "Social coverage (12w)": st.column_config.NumberColumn(format="%.2f"),
         },
     )

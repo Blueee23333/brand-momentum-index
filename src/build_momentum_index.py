@@ -34,6 +34,14 @@ BASELINE_FEATURES = (
     "nlp_hype_score",
     "visual_novelty_score",
 )
+ATTRIBUTION_SIGNALS = (
+    ("Search interest", "trend_interest", False),
+    ("Engagement velocity", "engagement_velocity", True),
+    ("Engagement rate", "engagement_rate", True),
+    ("Content hype", "nlp_hype_score", True),
+    ("Content shift", "nlp_semantic_drift", True),
+    ("Visual novelty", "visual_novelty_score", True),
+)
 
 
 def normalize_brand_name(value: object) -> str:
@@ -52,6 +60,84 @@ def minmax(values: np.ndarray, fit_values: np.ndarray) -> np.ndarray:
     if not np.isfinite(low) or not np.isfinite(high) or high - low < 1e-12:
         return np.full(len(values), 50.0)
     return np.clip((values - low) / (high - low) * 100.0, 0.0, 100.0)
+
+
+def add_observed_signal_attribution(frame: pd.DataFrame) -> pd.DataFrame:
+    """Label the largest standardized observed signal shift, not a causal driver."""
+    frame = frame.copy()
+    frame["top_driving_signal"] = "Insufficient signal history"
+    frame["top_driving_signal_change_z"] = np.nan
+    required = {"week", "brand_name", "trend_interest", "is_active_week"}
+    if not required.issubset(frame.columns):
+        return frame
+
+    window = 4
+    baseline_weeks = 52
+    minimum_history = 12
+    minimum_social_window = 2
+    for _, positions in frame.groupby("brand_name", sort=False).groups.items():
+        group = frame.loc[list(positions)].sort_values("week")
+        active = pd.to_numeric(group["is_active_week"], errors="coerce").fillna(0).eq(1)
+        for position in range(2 * window + minimum_history - 1, len(group)):
+            recent = group.iloc[position - window + 1 : position + 1]
+            previous = group.iloc[position - 2 * window + 1 : position - window + 1]
+            baseline = group.iloc[
+                max(0, position - 2 * window - baseline_weeks) : position - 2 * window + 1
+            ]
+            candidates: list[tuple[str, float]] = []
+            has_eligible_signal = False
+
+            for label, column, social in ATTRIBUTION_SIGNALS:
+                if column not in group:
+                    continue
+                recent_values = pd.to_numeric(recent[column], errors="coerce")
+                previous_values = pd.to_numeric(previous[column], errors="coerce")
+                baseline_values = pd.to_numeric(baseline[column], errors="coerce")
+                if social:
+                    recent_values = recent_values[
+                        active.loc[recent.index]
+                    ]
+                    previous_values = previous_values[
+                        active.loc[previous.index]
+                    ]
+                    baseline_values = baseline_values[
+                        active.loc[baseline.index]
+                    ]
+                    if (
+                        len(recent_values.dropna()) < minimum_social_window
+                        or len(previous_values.dropna()) < minimum_social_window
+                    ):
+                        continue
+
+                recent_values = recent_values.dropna()
+                previous_values = previous_values.dropna()
+                baseline_values = baseline_values.dropna().tail(minimum_history + baseline_weeks)
+                if (
+                    len(recent_values) == 0
+                    or len(previous_values) == 0
+                    or len(baseline_values) < minimum_history
+                ):
+                    continue
+                scale = float(baseline_values.std(ddof=1))
+                if not np.isfinite(scale) or scale <= 1e-12:
+                    continue
+                has_eligible_signal = True
+                standardized_change = float(
+                    (recent_values.mean() - previous_values.mean()) / scale
+                )
+                if abs(standardized_change) >= 0.25:
+                    candidates.append((label, standardized_change))
+
+            row_label = group.index[position]
+            if candidates:
+                label, change = max(candidates, key=lambda candidate: abs(candidate[1]))
+                direction = "rising" if change > 0 else "falling"
+                frame.at[row_label, "top_driving_signal"] = f"{label} ({direction})"
+                frame.at[row_label, "top_driving_signal_change_z"] = change
+            elif has_eligible_signal:
+                frame.at[row_label, "top_driving_signal"] = "No material signal shift"
+
+    return frame
 
 
 def load_aligned_data(
@@ -266,11 +352,7 @@ def add_alerts(frame: pd.DataFrame) -> pd.DataFrame:
         "alert",
     ] = "Red Alert"
     frame.loc[frame["is_active_week"] != 1, "alert"] = "Insufficient evidence"
-    frame["top_driving_signal"] = "Not estimated"
-    frame.loc[
-        frame["is_active_week"] != 1, "top_driving_signal"
-    ] = "Insufficient evidence"
-    return frame
+    return add_observed_signal_attribution(frame)
 
 
 def target_window_fit_mask(

@@ -613,7 +613,72 @@ def request_matrix(
                 raise RuntimeError(f"Anchor {anchor_brand} has zero activity in a calibration batch.")
             factor = 100.0 / anchor_peak * tier_scale[tier]
             for brand in batch_brands:
-                anchored[brand] = normalize_series(frame, query_for[brand]).astype(float) * factor
+                query = query_for[brand]
+                calibrated = normalize_series(frame, query).astype(float) * factor
+                source = normalize_series(
+                    pd.DataFrame({query: individual_series[brand]}), query
+                )
+                source_active = int(source.gt(0).sum())
+                calibrated_active = int(calibrated.gt(0).sum())
+
+                if calibrated_active < source_active:
+                    best_series = calibrated
+                    best_active = calibrated_active
+                    best_tier = tier
+                    fallback_anchors = [anchor_brand] + [
+                        anchors[candidate_tier]
+                        for candidate_tier in ("low", "mid", "high")
+                        if anchors[candidate_tier] != anchor_brand
+                    ]
+                    for fallback_anchor in fallback_anchors:
+                        fallback_tier = next(
+                            candidate_tier
+                            for candidate_tier, candidate_anchor in anchors.items()
+                            if candidate_anchor == fallback_anchor
+                        )
+                        pair = fetch_trends(
+                            [query, query_for[fallback_anchor]],
+                            delay_rng=delay_rng,
+                            cooldown_seconds=cooldown_seconds,
+                            max_cooldowns=max_cooldowns,
+                        )
+                        pair_anchor_peak = peak(pair, query_for[fallback_anchor])
+                        if pair_anchor_peak <= 0:
+                            continue
+                        pair_series = normalize_series(pair, query).astype(float)
+                        pair_active = int(pair_series.gt(0).sum())
+                        if pair_active > best_active:
+                            best_series = pair_series * (
+                                100.0 / pair_anchor_peak * tier_scale[fallback_tier]
+                            )
+                            best_active = pair_active
+                            best_tier = fallback_tier
+                        if best_active >= source_active:
+                            break
+
+                    if best_active > calibrated_active:
+                        calibrated = best_series
+                        LOG.info(
+                            "Recovered %s with pairwise %s anchor (%d/%d active weeks; tier %s).",
+                            brand,
+                            anchors[best_tier],
+                            best_active,
+                            source_active,
+                            best_tier,
+                        )
+                    elif calibrated_active == 0:
+                        raise RuntimeError(
+                            f"Could not preserve observed Google Trends activity for {brand} "
+                            "with any anchor comparison."
+                        )
+                    else:
+                        LOG.warning(
+                            "%s retains %d/%d active weeks after pairwise anchor checks.",
+                            brand,
+                            calibrated_active,
+                            source_active,
+                        )
+                anchored[brand] = calibrated
 
     # Anchors receive their own individually scaled series mapped by bridge ratios.
     anchored[mid_anchor] = individual_series[mid_anchor].astype(float) * tier_scale["mid"]

@@ -29,9 +29,12 @@ user profiling evidence.
 - Report both aggregate and per-brand metrics from `backtest_metrics.csv`,
   including average weekly velocity rank/error/direction metrics alongside trend
   level metrics.
-- State that the current search panel is global and that the current social
-  extract covers 17/30 brands and 6.75% of brand-weeks; it measures official
-  brand posting, not broad consumer buzz.
+- State that the current search panel is global. After rebuilding the derived
+  post and feature panels from the 31-file cache, 17 of 30 current-roster
+  brands are covered (6,400 posts across 1,933 of 4,800 brand-weeks, or
+  40.27%), while 13 roster brands have no Instagram cache yet (an earlier stale
+  parquet had retained only three current-roster brands). Social measures
+  official brand posting, not broad consumer buzz.
 - Call out zeroed anchored Google Trends series and show the new validation
   failure for NUVOLE DI STOFFA, VISTA ALEGRE, and TITTOT; do not use these
   three series for ranking until recalibrated.

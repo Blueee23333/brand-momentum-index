@@ -198,6 +198,7 @@ def download_image(
     timeout: float = 30,
     max_bytes: int = 15_000_000,
     pace: bool = True,
+    offline_cache: bool = False,
 ) -> Path | None:
     """Cache a public HTTPS thumbnail; expired or unavailable URLs are skipped."""
     if not url.startswith("https://"):
@@ -206,10 +207,13 @@ def download_image(
     digest = hashlib.sha256(url.encode("utf-8")).hexdigest()
     path = cache_dir / f"{digest}.img"
     video_frame_path = cache_dir / f"{digest}.jpg"
-    if url.split("?", 1)[0].lower().endswith(".mp4") and video_frame_path.is_file():
+    is_mp4 = url.split("?", 1)[0].lower().endswith(".mp4")
+    if is_mp4 and video_frame_path.is_file():
         return video_frame_path
     if path.is_file():
         return path
+    if offline_cache or is_mp4:
+        return None
     client = session or requests.Session()
     delay_rng = rng or random.Random()
     try:
@@ -406,7 +410,9 @@ def compute_text_features(
             normalize_embeddings=True,
             show_progress_bar=False,
         )
-        similarities = cosine_similarity(embeddings, anchors).mean(axis=1)
+        with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+            similarities = cosine_similarity(embeddings, anchors).mean(axis=1)
+        similarities = np.nan_to_num(similarities, nan=0.0, posinf=0.0, neginf=0.0)
         group = group.assign(_position=np.arange(len(group)), _hype=similarities)
         vectors: dict[pd.Timestamp, np.ndarray] = {}
         for week, week_group in group.groupby("week", sort=False):
@@ -425,6 +431,7 @@ def compute_visual_features(
     *,
     device: str,
     rng: random.Random,
+    offline_cache: bool = False,
 ) -> dict[tuple[pd.Timestamp, str], float]:
     import torch
     from transformers import AutoModel, AutoProcessor
@@ -460,6 +467,7 @@ def compute_visual_features(
                     row.media_url,
                     session=session,
                     rng=rng,
+                    offline_cache=offline_cache,
                 )
                 if path is not None:
                     image_paths.append((pd.Timestamp(row.week), path))
@@ -500,12 +508,18 @@ def build_feature_frame(
     *,
     device: str,
     use_models: bool = True,
+    offline_cache: bool = False,
 ) -> pd.DataFrame:
     features = prepare_engagement(posts, brands, weeks)
     if use_models and not posts.empty:
         hype, drift = compute_text_features(posts, brands, weeks, device=device)
         visual = compute_visual_features(
-            posts, brands, weeks, device=device, rng=random.Random(42)
+            posts,
+            brands,
+            weeks,
+            device=device,
+            rng=random.Random(42),
+            offline_cache=offline_cache,
         )
         for key, value in hype.items():
             features.loc[key, "nlp_hype_score"] = value
@@ -534,6 +548,11 @@ def main() -> None:
         action="store_true",
         help="Save media from existing Instagram cache JSON files without calling Meta.",
     )
+    parser.add_argument(
+        "--offline-cache",
+        action="store_true",
+        help="Use only already-cached local thumbnails without network requests.",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.cache_images_only:
@@ -559,6 +578,7 @@ def main() -> None:
         weeks,
         device=device,
         use_models=not args.skip_models,
+        offline_cache=args.offline_cache,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     features.to_parquet(args.output, index=True)
