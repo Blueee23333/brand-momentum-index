@@ -1,0 +1,81 @@
+panel,model,vs,metric,diff,ci_low,ci_high,p_le_0,scheme,horizon
+engagement panel (27 brands),Ridge: search + engagement,Ridge: search only,mae_reduction,-0.0018116475518712006,-0.006959008209771245,0.0030279735425086315,0.764,80/20 split,4
+engagement panel (27 brands),Ridge: search + engagement,Ridge: search only,spearman_gain,0.02530478583636227,-0.028342476139531544,0.07848638689645861,0.1785,80/20 split,4
+engagement panel (27 brands),Ridge: search + engagement changes,Ridge: search only,mae_reduction,-0.002149303003425482,-0.006754187919592342,0.0023138232505723836,0.8205,80/20 split,4
+engagement panel (27 brands),Ridge: search + engagement changes,Ridge: search only,spearman_gain,0.01227346632540935,-0.0332232739706865,0.05526247399782009,0.285,80/20 split,4
+engagement panel (27 brands),GBM: search + engagement,GBM: search only,mae_reduction,-0.0029600076839646694,-0.010308770427582988,0.0059858463707926825,0.759,80/20 split,4
+engagement panel (27 brands),GBM: search + engagement,GBM: search only,spearman_gain,-0.008001948288465725,-0.04991327452663821,0.03374775962119207,0.6435,80/20 split,4
+engagement panel (27 brands),GBM: search + engagement changes,GBM: search only,mae_reduction,0.0006213785632643346,-0.0038533556353764447,0.004844328283919984,0.39,80/20 split,4
+engagement panel (27 brands),GBM: search + engagement changes,GBM: search only,spearman_gain,-0.011807464601553882,-0.04327179965214916,0.015226061734660101,0.765,80/20 split,4
+text panel (27 brands),Ridge: search + engagement,Ridge: search only,mae_reduction,-0.0018116475518712006,-0.006959008209771245,0.0030279735425086315,0.764,80/20 split,4
+text panel (27 brands),Ridge: search + engagement,Ridge: search only,spearman_gain,0.02530478583636227,-0.028342476139531544,0.07848638689645861,0.1785,80/20 split,4
+text panel (27 brands),Ridge: search + text (bge-m3),Ridge: search only,mae_reduction,-0.0012243659120827438,-0.0027113784260455573,8.887596029763638e-05,0.9625,80/20 split,4
+text panel (27 brands),Ridge: search + text (bge-m3),Ridge: search only,spearman_gain,-0.01248363026353092,-0.02654667044161466,0.0024004798791999143,0.949,80/20 split,4
+text panel (27 brands),Ridge: search + engagement + text,Ridge: search only,mae_reduction,-0.002258873332717218,-0.007070589797866683,0.0023432778569038473,0.826,80/20 split,4
+text panel (27 brands),Ridge: search + engagement + text,Ridge: search only,spearman_gain,0.011936892289540346,-0.03774683171234895,0.05926966264737252,0.3125,80/20 split,4
+text panel (27 brands),GBM: search + engagement,GBM: search only,mae_reduction,-0.0029600076839646694,-0.010308770427582988,0.0059858463707926825,0.759,80/20 split,4
+text panel (27 brands),GBM: search + engagement,GBM: search only,spearman_gain,-0.008001948288465725,-0.04991327452663821,0.03374775962119207,0.6435,80/20 split,4
+text panel (27 brands),GBM: search + text (bge-m3),GBM: search only,mae_reduction,-0.0032513692207950425,-0.011225589053892005,0.005586662565987728,0.761,80/20 split,4
+text panel (27 brands),GBM: search + text (bge-m3),GBM: search only,spearman_gain,0.005720248813429853,-0.07699799783945,0.09862874564512923,0.468,80/20 split,4
+text panel (27 brands),GBM: search + engagement + text,GBM: search only,mae_reduction,-0.005529277918222953,-0.01694081650809958,0.007017552800220135,0.815,80/20 split,4
+text panel (27 brands),GBM: search + engagement + text,GBM: search only,spearman_gain,-0.023538750066910953,-0.07326921759145041,0.02505074653720459,0.832,80/20 split,4
+engagement panel (27 brands),Ridge: search + engagement,Ridge: search only,mae_reduction,-0.00011127106623708469,-0.004167904882946256,0.00393573690452006,0.531,80/20 split,12
+engagement panel (27 brands),Ridge: search + engagement,Ridge: search only,spearman_gain,-0.024041758178735936,-0.07090819233676376,0.024566056292100773,0.802,80/20 split,12
+engagement panel (27 brands),Ridge: search + engagement changes,Ridge: search only,mae_reduction,0.0008917180190790495,-0.0031698261903247626,0.004852384778674564,0.3315,80/20 split,12
+engagement panel (27 brands),Ridge: search + engagement changes,Ridge: search only,spearman_gain,-0.018053011275991033,-0.059999845544705756,0.024885531662551898,0.771,80/20 split,12
+engagement panel (27 brands),GBM: search + engagement,GBM: search only,mae_reduction,-0.02291425600305505,-0.03050918207033624,-0.015590633654600717,1.0,80/20 split,12
+engagement panel (27 brands),GBM: search + engagement,GBM: search only,spearman_gain,-0.09208435471415233,-0.1320439452861268,-0.05369420137610942,1.0,80/20 split,12
+engagement panel (27 brands),GBM: search + engagement changes,GBM: search only,mae_reduction,0.0010826643360069238,-0.0018994739983231603,0.004081617404595899,0.2545,80/20 split,12
+engagement panel (27 brands),GBM: search + engagement changes,GBM: search only,spearman_gain,-0.010975107717896313,-0.040134458409987445,0.018865808997001295,0.7365,80/20 split,12
+text panel (27 brands),Ridge: search + engagement,Ridge: search only,mae_reduction,-0.00011127106623708469,-0.004167904882946256,0.00393573690452006,0.531,80/20 split,12
+text panel (27 brands),Ridge: search + engagement,Ridge: search only,spearman_gain,-0.024041758178735936,-0.07090819233676376,0.024566056292100773,0.802,80/20 split,12
+text panel (27 brands),Ridge: search + text (bge-m3),Ridge: search only,mae_reduction,-0.0010946656554655535,-0.001974051746417986,-0.00021527956451312087,1.0,80/20 split,12
+text panel (27 brands),Ridge: search + text (bge-m3),Ridge: search only,spearman_gain,-0.024449184638701767,-0.03680446537589394,-0.01165774327583184,1.0,80/20 split,12
+text panel (27 brands),Ridge: search + engagement + text,Ridge: search only,mae_reduction,-0.002438633061907742,-0.0073484372946561,0.0024917722707386188,0.7935,80/20 split,12
+text panel (27 brands),Ridge: search + engagement + text,Ridge: search only,spearman_gain,-0.05785210751025738,-0.09686609686609686,-0.019012546900275207,1.0,80/20 split,12
+text panel (27 brands),GBM: search + engagement,GBM: search only,mae_reduction,-0.02291425600305505,-0.03050918207033624,-0.015590633654600717,1.0,80/20 split,12
+text panel (27 brands),GBM: search + engagement,GBM: search only,spearman_gain,-0.09208435471415233,-0.1320439452861268,-0.05369420137610942,1.0,80/20 split,12
+text panel (27 brands),GBM: search + text (bge-m3),GBM: search only,mae_reduction,-0.011927931238968783,-0.01488238601288775,-0.008973476465049821,1.0,80/20 split,12
+text panel (27 brands),GBM: search + text (bge-m3),GBM: search only,spearman_gain,-0.06945236029974296,-0.10005020517509564,-0.03881076431154612,1.0,80/20 split,12
+text panel (27 brands),GBM: search + engagement + text,GBM: search only,mae_reduction,-0.033133550626395905,-0.04409448624796017,-0.022193365226665658,1.0,80/20 split,12
+text panel (27 brands),GBM: search + engagement + text,GBM: search only,spearman_gain,-0.1438603988735465,-0.19504542882221945,-0.09382727494249363,1.0,80/20 split,12
+engagement panel (27 brands),Ridge: search + engagement,Ridge: search only,mae_reduction,-0.005848768123286987,-0.01053199946105352,-0.001345494283958134,0.9975,52-week holdout (TA check),4
+engagement panel (27 brands),Ridge: search + engagement,Ridge: search only,spearman_gain,-0.015069457636157206,-0.05723787696298737,0.029937654592916568,0.7615,52-week holdout (TA check),4
+engagement panel (27 brands),Ridge: search + engagement changes,Ridge: search only,mae_reduction,-0.005389170754282509,-0.009389991634881132,-0.001395525047526606,0.998,52-week holdout (TA check),4
+engagement panel (27 brands),Ridge: search + engagement changes,Ridge: search only,spearman_gain,-0.02262003291407707,-0.06035333507060809,0.015239245828356769,0.8855,52-week holdout (TA check),4
+engagement panel (27 brands),GBM: search + engagement,GBM: search only,mae_reduction,-0.0010728339482296851,-0.009376216505198546,0.006822105853172462,0.5895,52-week holdout (TA check),4
+engagement panel (27 brands),GBM: search + engagement,GBM: search only,spearman_gain,-0.0024464808025164895,-0.05823660820202202,0.05140433530312881,0.514,52-week holdout (TA check),4
+engagement panel (27 brands),GBM: search + engagement changes,GBM: search only,mae_reduction,0.003862964489548741,-0.0022244417833765222,0.011017330405441976,0.132,52-week holdout (TA check),4
+engagement panel (27 brands),GBM: search + engagement changes,GBM: search only,spearman_gain,-0.005361085903620172,-0.02657889729142705,0.015334590779879108,0.7015,52-week holdout (TA check),4
+text panel (27 brands),Ridge: search + engagement,Ridge: search only,mae_reduction,-0.005848768123286987,-0.01053199946105352,-0.001345494283958134,0.9975,52-week holdout (TA check),4
+text panel (27 brands),Ridge: search + engagement,Ridge: search only,spearman_gain,-0.015069457636157206,-0.05723787696298737,0.029937654592916568,0.7615,52-week holdout (TA check),4
+text panel (27 brands),Ridge: search + text (bge-m3),Ridge: search only,mae_reduction,-0.00042051240011414435,-0.0012957942441169802,0.0004625267771350082,0.8255,52-week holdout (TA check),4
+text panel (27 brands),Ridge: search + text (bge-m3),Ridge: search only,spearman_gain,-0.0037378900793291836,-0.015288826850348686,0.007326629192151213,0.74,52-week holdout (TA check),4
+text panel (27 brands),Ridge: search + engagement + text,Ridge: search only,mae_reduction,-0.006137924006628907,-0.011155519772436362,-0.0013497440064905916,0.9965,52-week holdout (TA check),4
+text panel (27 brands),Ridge: search + engagement + text,Ridge: search only,spearman_gain,-0.01417238029842795,-0.05819176784516411,0.032673538561445566,0.743,52-week holdout (TA check),4
+text panel (27 brands),GBM: search + engagement,GBM: search only,mae_reduction,-0.0010728339482296851,-0.009376216505198546,0.006822105853172462,0.5895,52-week holdout (TA check),4
+text panel (27 brands),GBM: search + engagement,GBM: search only,spearman_gain,-0.0024464808025164895,-0.05823660820202202,0.05140433530312881,0.514,52-week holdout (TA check),4
+text panel (27 brands),GBM: search + text (bge-m3),GBM: search only,mae_reduction,0.00022271417508470834,-0.004068314781896149,0.004652458615777888,0.465,52-week holdout (TA check),4
+text panel (27 brands),GBM: search + text (bge-m3),GBM: search only,spearman_gain,-0.0002642326631743989,-0.04816188346004651,0.04525730604389533,0.488,52-week holdout (TA check),4
+text panel (27 brands),GBM: search + engagement + text,GBM: search only,mae_reduction,-0.003900891128468794,-0.013342871560831936,0.004949749008549752,0.7845,52-week holdout (TA check),4
+text panel (27 brands),GBM: search + engagement + text,GBM: search only,spearman_gain,-0.03919220548445275,-0.10823364180439929,0.019893375712081277,0.888,52-week holdout (TA check),4
+engagement panel (27 brands),Ridge: search + engagement,Ridge: search only,mae_reduction,9.396306626923105e-05,-0.0022351240898568956,0.002240634519844301,0.4425,52-week holdout (TA check),12
+engagement panel (27 brands),Ridge: search + engagement,Ridge: search only,spearman_gain,-0.02814245272929226,-0.06513669257571696,0.016484537183992013,0.899,52-week holdout (TA check),12
+engagement panel (27 brands),Ridge: search + engagement changes,Ridge: search only,mae_reduction,0.0017808632801689338,-0.0009060836352879366,0.004410606487496801,0.115,52-week holdout (TA check),12
+engagement panel (27 brands),Ridge: search + engagement changes,Ridge: search only,spearman_gain,-0.024747414622697625,-0.053383439054170756,0.009178006875680714,0.9235,52-week holdout (TA check),12
+engagement panel (27 brands),GBM: search + engagement,GBM: search only,mae_reduction,-0.00872075915524874,-0.025789731452614206,0.004554082163211243,0.828,52-week holdout (TA check),12
+engagement panel (27 brands),GBM: search + engagement,GBM: search only,spearman_gain,-0.037155707887441485,-0.11191898064711388,0.023829639169884214,0.8265,52-week holdout (TA check),12
+engagement panel (27 brands),GBM: search + engagement changes,GBM: search only,mae_reduction,0.007907059562581989,0.004527281763012412,0.011584862290680939,0.0,52-week holdout (TA check),12
+engagement panel (27 brands),GBM: search + engagement changes,GBM: search only,spearman_gain,0.05779304908442151,0.018013837144358592,0.09749651572660019,0.0005,52-week holdout (TA check),12
+text panel (27 brands),Ridge: search + engagement,Ridge: search only,mae_reduction,9.396306626923105e-05,-0.0022351240898568956,0.002240634519844301,0.4425,52-week holdout (TA check),12
+text panel (27 brands),Ridge: search + engagement,Ridge: search only,spearman_gain,-0.02814245272929226,-0.06513669257571696,0.016484537183992013,0.899,52-week holdout (TA check),12
+text panel (27 brands),Ridge: search + text (bge-m3),Ridge: search only,mae_reduction,-0.0009766268801538849,-0.0016415877916789489,-0.0003318625440060197,1.0,52-week holdout (TA check),12
+text panel (27 brands),Ridge: search + text (bge-m3),Ridge: search only,spearman_gain,-0.02216419681247379,-0.028127698859406174,-0.015797541008729116,1.0,52-week holdout (TA check),12
+text panel (27 brands),Ridge: search + engagement + text,Ridge: search only,mae_reduction,0.00018323387617897707,-0.002366012645908292,0.002697190349829367,0.454,52-week holdout (TA check),12
+text panel (27 brands),Ridge: search + engagement + text,Ridge: search only,spearman_gain,-0.02468059599287707,-0.06523459602727895,0.025106489218426405,0.8505,52-week holdout (TA check),12
+text panel (27 brands),GBM: search + engagement,GBM: search only,mae_reduction,-0.00872075915524874,-0.025789731452614206,0.004554082163211243,0.828,52-week holdout (TA check),12
+text panel (27 brands),GBM: search + engagement,GBM: search only,spearman_gain,-0.037155707887441485,-0.11191898064711388,0.023829639169884214,0.8265,52-week holdout (TA check),12
+text panel (27 brands),GBM: search + text (bge-m3),GBM: search only,mae_reduction,-0.002260435321170035,-0.008527342205978686,0.003660452347807411,0.752,52-week holdout (TA check),12
+text panel (27 brands),GBM: search + text (bge-m3),GBM: search only,spearman_gain,0.0010535940682563103,-0.05141691449326408,0.052004718185480595,0.4675,52-week holdout (TA check),12
+text panel (27 brands),GBM: search + engagement + text,GBM: search only,mae_reduction,-0.012557040376571961,-0.02809768307094531,-0.0004493383101210631,0.981,52-week holdout (TA check),12
+text panel (27 brands),GBM: search + engagement + text,GBM: search only,spearman_gain,-0.04191322399532974,-0.10736277356970596,0.010458768728455303,0.918,52-week holdout (TA check),12
