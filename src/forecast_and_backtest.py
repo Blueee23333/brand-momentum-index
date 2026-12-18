@@ -7,7 +7,7 @@ import argparse
 import logging
 import random
 from pathlib import Path
-from typing import Dict, Iterable, List, Tuple
+from typing import Any, Dict, Iterable, List, Tuple
 
 import numpy as np
 import pandas as pd
@@ -221,6 +221,7 @@ def forecast_chronos(
     horizon: int,
     *,
     require: bool = False,
+    pipeline: Any | None = None,
 ) -> Tuple[pd.DataFrame, str]:
     """Run the official Chronos-2 pandas API, with an explicit optional fallback."""
     try:
@@ -263,10 +264,13 @@ def forecast_chronos(
             )
     future = pd.DataFrame(future_rows)
     try:
-        pipeline = BaseChronosPipeline.from_pretrained(
-            "amazon/chronos-2",
-            device_map="cuda" if __import__("torch").cuda.is_available() else "cpu",
-        )
+        if pipeline is None:
+            pipeline = BaseChronosPipeline.from_pretrained(
+                "amazon/chronos-2",
+                device_map="cuda"
+                if __import__("torch").cuda.is_available()
+                else "cpu",
+            )
         prediction = pipeline.predict_df(
             context,
             future_df=future,
@@ -295,9 +299,10 @@ def _ndcg(actual: np.ndarray, predicted: np.ndarray, k: int = 10) -> float:
     order = np.argsort(predicted)[::-1][:k]
     ideal = np.argsort(actual)[::-1][:k]
     discounts = 1.0 / np.log2(np.arange(2, min(k, len(actual)) + 2))
-    dcg = np.sum((2.0 ** actual[order] - 1.0) * discounts[: len(order)])
-    ideal_dcg = np.sum((2.0 ** actual[ideal] - 1.0) * discounts[: len(ideal)])
-    return float(dcg / ideal_dcg) if ideal_dcg > 0 else 1.0
+    relevance = np.maximum(actual, 0.0)
+    dcg = np.sum(relevance[order] * discounts[: len(order)])
+    ideal_dcg = np.sum(relevance[ideal] * discounts[: len(ideal)])
+    return float(dcg / ideal_dcg) if ideal_dcg > 0 else np.nan
 
 
 def _safe_spearman(actual: Iterable[float], predicted: Iterable[float]) -> float:
@@ -319,6 +324,8 @@ def evaluate(
     status: str,
 ) -> pd.DataFrame:
     joined = actual.merge(predictions, on=["brand_name", "week"], how="inner")
+    joined["actual_velocity"] = np.nan
+    joined["predicted_velocity"] = np.nan
     rows = []
     denominator = (
         training.sort_values(["brand_name", "week"])
@@ -358,6 +365,8 @@ def evaluate(
             )
         actual_velocity = (observed - baseline) / lead_weeks
         predicted_velocity = (predicted - baseline) / lead_weeks
+        joined.loc[group.index, "actual_velocity"] = actual_velocity
+        joined.loc[group.index, "predicted_velocity"] = predicted_velocity
         moved = np.abs(actual_velocity) > 1e-12
         direction_accuracy = (
             float(
@@ -375,6 +384,7 @@ def evaluate(
                 "brand_name": brand,
                 "spearman_rho": float(rho) if np.isfinite(rho) else np.nan,
                 "ndcg_at_10": np.nan,
+                "velocity_ndcg_at_10": np.nan,
                 "mase": (
                     float(np.mean(np.abs(observed - predicted)) / scale)
                     if np.isfinite(scale)
@@ -392,6 +402,14 @@ def evaluate(
             }
         )
     brand_metrics = pd.DataFrame(rows)
+    weekly_level_ndcg = [
+        _ndcg(group["trend_interest"].to_numpy(), group["prediction"].to_numpy())
+        for _, group in joined.groupby("week")
+    ]
+    weekly_velocity_ndcg = [
+        _ndcg(group["actual_velocity"].to_numpy(), group["predicted_velocity"].to_numpy())
+        for _, group in joined.groupby("week")
+    ]
     aggregate = pd.DataFrame(
         [{
             "model": model_name,
@@ -402,10 +420,16 @@ def evaluate(
                     for _, group in joined.groupby("week")
                 ])
             ),
-            "ndcg_at_10": float(np.mean([
-                _ndcg(group["trend_interest"].to_numpy(), group["prediction"].to_numpy())
-                for _, group in joined.groupby("week")
-            ])),
+            "ndcg_at_10": (
+                float(np.nanmean(weekly_level_ndcg))
+                if np.isfinite(weekly_level_ndcg).any()
+                else np.nan
+            ),
+            "velocity_ndcg_at_10": (
+                float(np.nanmean(weekly_velocity_ndcg))
+                if np.isfinite(weekly_velocity_ndcg).any()
+                else np.nan
+            ),
             "mase": float(brand_metrics["mase"].mean()),
             "mean_absolute_error": float(np.mean(np.abs(joined["trend_interest"] - joined["prediction"]))),
             "velocity_spearman": float(brand_metrics["velocity_spearman"].mean()),

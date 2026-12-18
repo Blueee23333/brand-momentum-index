@@ -8,3 +8,7 @@
 __pycache__/
 *.py[cod]
 data/raw/img_cache/
+data/raw/ig_cache/
+data/raw/threads_profile/
+outputs/public_ugc_status.json
+data/processed/public_ugc_weekly.csv

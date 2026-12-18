@@ -10,6 +10,7 @@ import logging
 import os
 import random
 import re
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,7 +24,7 @@ HANDLES_PATH = Path("data/processed/brand_handles_30.csv")
 OUTPUT_PATH = Path("data/processed/brand_posts_clean.parquet")
 CACHE_DIR = Path("data/raw/ig_cache")
 WINDOW_START = pd.Timestamp("2023-11-01T00:00:00Z")
-WINDOW_END = pd.Timestamp("2026-11-22T23:59:59Z")
+WINDOW_END = pd.Timestamp.now(tz="UTC")
 POST_COLUMNS = [
     "brand_name",
     "timestamp",
@@ -71,9 +72,9 @@ def sanitize_caption(value: object) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def cache_file(brand_name: str, cache_dir: Path = CACHE_DIR) -> Path:
+def cache_file(brand_name: str, cache_dir: Path | None = None) -> Path:
     slug = re.sub(r"[^a-z0-9]+", "_", brand_name.casefold()).strip("_") or "brand"
-    return cache_dir / f"{slug}.json"
+    return (cache_dir or CACHE_DIR) / f"{slug}.json"
 
 
 def normalize_brand_name(value: object) -> str:
@@ -365,6 +366,28 @@ def load_brand_cache(path: Path) -> dict[str, Any]:
     return payload
 
 
+def atomic_write_json(payload: dict[str, Any], output: Path) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=output.parent,
+            prefix=f".{output.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as temporary:
+            temporary_path = Path(temporary.name)
+            json.dump(payload, temporary, ensure_ascii=False, indent=2)
+            temporary.flush()
+            os.fsync(temporary.fileno())
+        os.replace(temporary_path, output)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+
+
 def write_posts_frame(posts: list[dict[str, Any]], output: Path) -> pd.DataFrame:
     """Normalize collected post records and write the clean parquet."""
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -376,7 +399,14 @@ def write_posts_frame(posts: list[dict[str, Any]], output: Path) -> pd.DataFrame
         frame["followers_count"] = pd.to_numeric(frame["followers_count"], errors="coerce")
         frame = frame.dropna(subset=["timestamp"])
         frame = frame.drop_duplicates(["brand_name", "timestamp", "media_url", "caption"])
-    frame.to_parquet(output, index=False)
+    temporary_path = output.with_name(
+        f".{output.stem}.{os.getpid()}.tmp{output.suffix}"
+    )
+    try:
+        frame.to_parquet(temporary_path, index=False)
+        os.replace(temporary_path, output)
+    finally:
+        temporary_path.unlink(missing_ok=True)
     print(f"Saved {len(frame)} brand-owned public posts to {output}")
     print(
         "Excluded fields: post IDs, account usernames, permalinks, comments, "
@@ -424,6 +454,16 @@ def main() -> None:
     parser.add_argument("--from-manual-json", type=Path)
     parser.add_argument("--graph-version", default="v27.0")
     parser.add_argument(
+        "--brand",
+        action="append",
+        default=[],
+        metavar="BRAND",
+        help=(
+            "Collect only this roster brand; repeat for additional brands. "
+            "The clean output is rebuilt from all available roster caches."
+        ),
+    )
+    parser.add_argument(
         "--rate-limit-cooldown",
         type=float,
         default=3600,
@@ -443,14 +483,30 @@ def main() -> None:
     load_dotenv()
     if not args.handles.is_file():
         raise FileNotFoundError(f"Handle mapping not found: {args.handles}")
-    handles = pd.read_csv(args.handles, dtype=str).fillna("")
+    all_handles = pd.read_csv(args.handles, dtype=str).fillna("")
     required = {"brand_name", "instagram_handle", "verified_status"}
-    if not required.issubset(handles.columns):
+    if not required.issubset(all_handles.columns):
         raise ValueError(f"{args.handles} must contain columns {sorted(required)}")
 
     if args.rebuild_from_cache:
-        rebuild_from_cache(handles, args.output)
+        rebuild_from_cache(all_handles, args.output)
         return
+
+    requested_brands = {normalize_brand_name(brand) for brand in args.brand}
+    if requested_brands:
+        available_brands = {
+            normalize_brand_name(brand) for brand in all_handles["brand_name"]
+        }
+        unknown = requested_brands - available_brands
+        if unknown:
+            raise ValueError(
+                f"Unknown brand(s) requested: {', '.join(sorted(unknown))}"
+            )
+        handles = all_handles[
+            all_handles["brand_name"].map(normalize_brand_name).isin(requested_brands)
+        ]
+    else:
+        handles = all_handles
 
     token = os.getenv("INSTAGRAM_ACCESS_TOKEN") or os.getenv("META_ACCESS_TOKEN")
     account_id = os.getenv("IG_BUSINESS_ACCOUNT_ID") or os.getenv("IG_USER_ID")
@@ -501,9 +557,7 @@ def main() -> None:
                     "collection_complete": True,
                     "posts": records,
                 }
-                cache_path_for_brand.write_text(
-                    json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
+                atomic_write_json(response, cache_path_for_brand)
             else:
                 time.sleep(rng.uniform(4, 9))
                 try:
@@ -529,20 +583,24 @@ def main() -> None:
                         "collection_skipped": True,
                         "posts": [],
                     }
-                    cache_path_for_brand.write_text(
-                        json.dumps(skipped_response, ensure_ascii=False, indent=2),
-                        encoding="utf-8",
-                    )
+                    if not cache_path_for_brand.exists():
+                        atomic_write_json(skipped_response, cache_path_for_brand)
+                    else:
+                        LOG.warning(
+                            "Preserving the existing cache for %s after an ineligible-account response.",
+                            brand,
+                        )
                     continue
-                cache_path_for_brand.write_text(
-                    json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
+                atomic_write_json(response, cache_path_for_brand)
             if response.get("collection_skipped"):
                 LOG.warning("Skipping %s: Meta reports this is not an eligible Business account.", brand)
                 continue
             posts.extend(response["posts"])
 
-    write_posts_frame(posts, args.output)
+    if requested_brands:
+        rebuild_from_cache(all_handles, args.output)
+    else:
+        write_posts_frame(posts, args.output)
 
 
 if __name__ == "__main__":

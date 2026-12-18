@@ -6,19 +6,36 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
 - **Scope:** The Lane Crawford public Home & Lifestyle brand directory and public,
   weekly Google Trends interest values for brand/category search terms.
 - **Current snapshot limits:** The saved 30-brand Trends panel is global, not
-  Hong Kong-specific. The local Instagram cache has 31 files and 8,585 records;
-  17 of those brand names match the current roster. The cleaned post file is a
-  derived artifact and must be rebuilt from cache whenever the roster or cache
-  changes: an earlier stale build held only 1,264 current-roster records across
-  three brands plus 770 records from a previous roster. After rebuilding, it
-  holds 6,400 records for 17 roster brands (1,933 of 4,800 weekly brand rows,
-  or 40.27% active brand-weeks). The remaining 13 roster brands have
-  no usable cache. Social signals measure brand publishing activity, not
-  consumer-side conversation. The current 12-week Chronos output is an
-  explicitly marked persistence fallback, not a validated forecast.
-- **No personal data:** The collectors do not request, store, or analyze personal
-  profiles, account data, comments, or other personally identifiable information
-  (PII). Do not add login-walled sources or user-level datasets.
+  Hong Kong-specific, and ends 2026-11-22. The official-account cache contains
+  12,100 posts across all 30 roster brands. The aligned weekly feature panel
+  contains 4,800 rows, of which 3,978 are active brand-weeks (82.88%). Mean
+  latest-12-week official-Instagram activity coverage is 88.9% (median 100%);
+  CORSI DESIGN is 0% and KRUG is 41.7%. CORSI's last cached post is
+  2026-08-27, so its current-window silence must not be interpreted as no
+  consumer interest.
+- **Forecast status:** Chronos-2 generates a 12-week forecast for all 30 brands.
+  Repeated rolling-origin evaluation covers 8 overlapping origins at 4/8/12
+  weeks. Chronos-2 velocity MAE is 1.067/0.767/0.598, direction accuracy is
+  57.1%/60.2%/61.4%, and velocity NDCG@10 is 0.172/0.192/0.237. Persistence
+  has slightly lower 4-week velocity MAE; Chronos-2 is slightly better at 8
+  and 12 weeks. These are modest, horizon-dependent results, not commercial
+  validation; overlapping origins are not independent. Observed signal shifts
+  remain descriptive, not causal or forecast attribution.
+- **UGC status:** The gated collector and pilot query list are in
+  `src/fetch_public_ugc.py` and `data/config/public_ugc_queries_pilot.csv`; the
+  latest access result is in `outputs/public_ugc_status.json`. After adding
+  Instagram Public Content Access to the app for testing, one CORSI hashtag
+  query returned one sampled post (5 likes, 1 comment) as a brand-week
+  aggregate. Its week ending 2026-11-29 is partial as of the collection date,
+  2026-11-27. This verifies test-mode access only; production use still needs
+  App Review approval. The sample is not included in the score or forecasts.
+  Threads keyword search remains blocked because no authorized Threads token
+  is configured. Do not interpret limited or blocked samples as zero public
+  conversation.
+- **No user-level data:** Do not request or persist profile details, usernames,
+  post identifiers, raw comments, or other personal data for UGC. The public
+  UGC collector discards post IDs and text after in-memory aggregation and
+  writes only sampled brand-week counts and observed reaction totals.
 - **Instagram source and access:** Use only Meta Graph API Business Discovery for
   public Business or Creator brand accounts, from an authorized account and with
   the required app permissions. Follow `ig_extraction.md` for credential handling,
@@ -34,14 +51,13 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
   and set `verified_status` to `manually_verified` before collection; suggestions
   are never treated as approval. The collector also accepts `verified` as an
   equivalent explicit approval label for manually curated handle tables.
-- **Backtest leakage control:** The Step 3 backtest cutoff is 52 weeks before the
+- **Backtest leakage control:** The original holdout cutoff is 52 weeks before the
   final Trends week. Backtest feature scalers and the forecasting model are fit
   only on samples whose target window ends on or before that cutoff. Held-out
-  predictions are generated recursively from that single cutoff; this is not a
-  repeated rolling-origin evaluation. The current comparison includes
-  persistence, SARIMAX, and a pooled LSTM. Chronos-2 is unavailable and its
-  output explicitly falls back to persistence. Full-history index scaling is a
-  separate descriptive run and is not used for historical backtest metrics.
+  predictions are generated recursively from that single cutoff. It is not a
+  repeated rolling-origin evaluation; use the separate rolling-origin output
+  for horizon-specific repeated comparisons. Full-history index scaling is a
+  descriptive run and is not used for historical backtest metrics.
 - **Signal availability:** An absent brand-owned social post week is not evidence
   of zero consumer interest. Index transforms are fit only on observed social
   weeks; social-derived scores and alerts are marked unavailable for weeks with
@@ -65,14 +81,37 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
   new media URLs need caching) after any roster or cache change. Never treat a
   stale derived file as the current collection: it can silently retain brands
   from an older roster and omit brands collected later.
+- **Scoped refresh safety:**
+  A brand-scoped social refresh uses `--brand "CORSI DESIGN" --refresh`; it
+  refreshes only that cache and then rebuilds the clean panel from all current
+  roster caches, preserving other brands. Cache and parquet replacements are
+  atomic. The current token must be valid; failed requests do not replace the
+  previous cache.
 - **Shareable Instagram metrics export:**
   `data/processed/instagram_brand_post_metrics.csv` contains available
   brand-owned post timestamps, engagement counts, media type, follower-count
   snapshot, and cache collection time for records whose brand names match the
   current roster. It deliberately excludes captions, media URLs, account and
-  post identifiers, and images. Raw per-account JSON caches and downloaded
-  images stay local and are excluded from Git; follower counts are collection-
-  time snapshots, not historical counts for the post date.
+  post identifiers, and images. Follower counts are collection-time snapshots,
+  not historical counts for the post date.
+- **Repository cache handling:** The repository currently tracks 41 per-brand
+  Instagram cache JSON files and downloaded image-cache files. Do not assume
+  these existing files are excluded by `.gitignore`; review them before sharing
+  or committing updates. `.gitignore` now prevents additional Instagram cache
+  files and the local UGC access-status file from being added, but does not
+  untrack existing files. The public-UGC collector does not persist post-level
+  text, IDs, usernames, or media URLs.
+- **Public UGC access and limits:** Instagram hashtag search requires
+  Instagram Public Content Access App Review and `instagram_basic`, and is
+  limited to 30 unique hashtags per Business/Creator account in a rolling
+  seven-day period. The collector checks `recently_searched_hashtags` before
+  querying and fails closed if it cannot verify the quota. Threads public
+  keyword search requires `threads_basic` and approved
+  `threads_keyword_search`; without that approval it can return only the
+  authenticated user's own posts. Threads permits at most 2,200 queries per
+  user in a rolling 24-hour period. The collector does not request usernames,
+  text is used only in memory for keyword relevance filtering, and no public
+  third-party reaction counts are assumed for Threads.
 - **Access and rate limits:** Use normal public pages and documented/public
   interfaces only. Trends requests are cached, separated by a randomized
   5–8-second delay, and retried with exponential backoff. The overnight runner
@@ -90,6 +129,7 @@ for the Lane Crawford Home & Lifestyle Brand Momentum Index.
   Lane Crawford, Google, or Meta; users are responsible for confirming applicable
   terms and organizational policy before running it.
 
-The Instagram guidance for a possible later project step is strictly limited to
-public Business Discovery aggregates via the Meta Graph API. This repository's
-Step 1 scripts do not collect Instagram data.
+The official-account collector uses public Business Discovery through Meta
+Graph API. The separate public-UGC collector uses only documented Instagram
+hashtag search and Threads keyword-search APIs under their required permissions;
+it never scrapes browser pages or bypasses account access and App Review.

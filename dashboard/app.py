@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Lane Crawford brand momentum dashboard."""
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -50,10 +51,27 @@ def load_outputs() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     metrics = pd.read_csv(metrics_path) if metrics_path.is_file() else pd.DataFrame()
     if not metrics.empty:
         metrics = metrics.copy()
-        for column in ["spearman_rho", "ndcg_at_10", "mase", "mean_absolute_error"]:
+        for column in [
+            "spearman_rho",
+            "ndcg_at_10",
+            "velocity_ndcg_at_10",
+            "mase",
+            "mean_absolute_error",
+        ]:
             if column in metrics:
                 metrics[column] = pd.to_numeric(metrics[column], errors="coerce")
     return index, watchlist, metrics
+
+
+def load_public_ugc_status() -> dict[str, Any]:
+    path = OUTPUTS / "public_ugc_status.json"
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8") as source:
+        payload = json.load(source)
+    if not isinstance(payload, dict):
+        raise ValueError(f"{path} must contain a JSON object.")
+    return payload
 
 
 def inject_css() -> None:
@@ -452,13 +470,13 @@ def plot_benchmark(metrics: pd.DataFrame) -> go.Figure:
     aggregate = (
         metrics[metrics["brand_name"] == "__ALL__"]
         .copy()
-        .sort_values("ndcg_at_10", ascending=True)
+        .sort_values("velocity_ndcg_at_10", ascending=True)
     )
     labels = aggregate["model"].tolist()
     fig = go.Figure()
     fig.add_trace(
         go.Bar(
-            x=aggregate["ndcg_at_10"],
+            x=aggregate["velocity_ndcg_at_10"],
             y=labels,
             orientation="h",
             marker=dict(
@@ -467,10 +485,10 @@ def plot_benchmark(metrics: pd.DataFrame) -> go.Figure:
                     for label in labels
                 ]
             ),
-            text=[f"{value:.3f}" for value in aggregate["ndcg_at_10"]],
+            text=[f"{value:.3f}" for value in aggregate["velocity_ndcg_at_10"]],
             textposition="outside",
             cliponaxis=False,
-            hovertemplate="%{y}<br>NDCG@10 %{x:.3f}<extra></extra>",
+            hovertemplate="%{y}<br>Velocity NDCG@10 %{x:.3f}<extra></extra>",
         )
     )
     fig.update_layout(
@@ -480,7 +498,7 @@ def plot_benchmark(metrics: pd.DataFrame) -> go.Figure:
         plot_bgcolor=WHITE,
         xaxis=dict(
             range=[0, 1.12],
-            title="NDCG@10",
+            title="Velocity NDCG@10",
             gridcolor="#EEEAE2",
             griddash="dot",
         ),
@@ -502,6 +520,7 @@ try:
 except FileNotFoundError as exc:
     st.error(str(exc))
     st.stop()
+ugc_status = load_public_ugc_status()
 
 latest_week = index["week"].max()
 counts = watchlist["alert"].fillna("Neutral").value_counts()
@@ -539,15 +558,15 @@ if any(status.startswith("fallback:") for status in forecast_statuses):
         "Forecast model unavailable; the saved output uses a fallback and must not be interpreted as predictive lift."
     )
 
-tab_watchlist, tab_deep_dive, tab_benchmark = st.tabs(
-    ["Executive Watchlist", "Brand Deep Dive", "AI Benchmarking"]
+tab_watchlist, tab_deep_dive, tab_benchmark, tab_sources = st.tabs(
+    ["Executive Watchlist", "Brand Deep Dive", "AI Benchmarking", "Data Sources"]
 )
 
 with tab_watchlist:
     kpis = [
         kpi_card("Brands monitored", str(watchlist["brand_name"].nunique()), "Aligned weekly portfolio"),
-        kpi_card("Green alerts", str(green_count), "Forecast up; evidence-qualified"),
-        kpi_card("Red alerts", str(red_count), "Forecast down; evidence-qualified"),
+        kpi_card("Green alerts", str(green_count), "Positive 12-week model change"),
+        kpi_card("Red alerts", str(red_count), "Negative 12-week model change"),
         kpi_card(
             "Leading brand",
             str(top_brand["brand_name"]).title() if top_brand is not None else "—",
@@ -764,12 +783,18 @@ with tab_benchmark:
         st.info("Run forecast_and_backtest.py to populate benchmark metrics.")
     else:
         aggregate = metrics[metrics["brand_name"] == "__ALL__"].copy()
-        best_ndcg = aggregate.sort_values("ndcg_at_10", ascending=False).iloc[0]
+        best_ndcg = aggregate.sort_values(
+            "velocity_ndcg_at_10", ascending=False
+        ).iloc[0]
         best_mase = aggregate.sort_values("mase", ascending=True).iloc[0]
         best_rank = aggregate.sort_values("spearman_rho", ascending=False).iloc[0]
 
         c1, c2, c3 = st.columns(3)
-        c1.metric("Top NDCG@10", str(best_ndcg["model"]), f"{float(best_ndcg['ndcg_at_10']):.3f}")
+        c1.metric(
+            "Top velocity NDCG@10",
+            str(best_ndcg["model"]),
+            f"{float(best_ndcg['velocity_ndcg_at_10']):.3f}",
+        )
         c2.metric("Lowest MASE", str(best_mase["model"]), f"{float(best_mase['mase']):.3f}")
         c3.metric("Strongest ranking", str(best_rank["model"]), f"ρ {float(best_rank['spearman_rho']):.3f}")
 
@@ -778,12 +803,12 @@ with tab_benchmark:
             st.plotly_chart(plot_benchmark(metrics), use_container_width=True)
         with table_right:
             benchmark = aggregate[
-                ["model", "spearman_rho", "ndcg_at_10", "mase", "mean_absolute_error", "velocity_spearman", "velocity_mae", "velocity_direction_accuracy", "forecast_status"]
+                ["model", "spearman_rho", "velocity_ndcg_at_10", "mase", "mean_absolute_error", "velocity_spearman", "velocity_mae", "velocity_direction_accuracy", "forecast_status"]
             ].rename(
                 columns={
                     "model": "Model",
                     "spearman_rho": "Spearman ρ",
-                    "ndcg_at_10": "NDCG@10",
+                    "velocity_ndcg_at_10": "Velocity NDCG@10",
                     "mase": "MASE",
                     "mean_absolute_error": "MAE",
                     "velocity_spearman": "Velocity ρ",
@@ -798,7 +823,7 @@ with tab_benchmark:
                 hide_index=True,
                 column_config={
                     "Spearman ρ": st.column_config.NumberColumn(format="%.3f"),
-                    "NDCG@10": st.column_config.NumberColumn(format="%.3f"),
+                    "Velocity NDCG@10": st.column_config.NumberColumn(format="%.3f"),
                     "MASE": st.column_config.NumberColumn(format="%.3f"),
                     "MAE": st.column_config.NumberColumn(format="%.3f"),
                     "Velocity ρ": st.column_config.NumberColumn(format="%.3f"),
@@ -820,12 +845,19 @@ with tab_benchmark:
         )
         st.dataframe(
             selected[
-                ["brand_name", "spearman_rho", "ndcg_at_10", "mase", "mean_absolute_error", "velocity_spearman", "velocity_mae", "velocity_direction_accuracy"]
+                [
+                    "brand_name",
+                    "spearman_rho",
+                    "mase",
+                    "mean_absolute_error",
+                    "velocity_spearman",
+                    "velocity_mae",
+                    "velocity_direction_accuracy",
+                ]
             ].rename(
                 columns={
                     "brand_name": "Brand",
                     "spearman_rho": "Spearman ρ",
-                    "ndcg_at_10": "NDCG@10",
                     "mase": "MASE",
                     "mean_absolute_error": "MAE",
                     "velocity_spearman": "Velocity ρ",
@@ -837,7 +869,6 @@ with tab_benchmark:
             hide_index=True,
             column_config={
                 "Spearman ρ": st.column_config.NumberColumn(format="%.3f"),
-                "NDCG@10": st.column_config.NumberColumn(format="%.3f"),
                 "MASE": st.column_config.NumberColumn(format="%.3f"),
                 "MAE": st.column_config.NumberColumn(format="%.3f"),
                 "Velocity ρ": st.column_config.NumberColumn(format="%.3f"),
@@ -845,3 +876,139 @@ with tab_benchmark:
                 "Direction accuracy": st.column_config.NumberColumn(format="%.2f"),
             },
         )
+
+    rolling_path = OUTPUTS / "rolling_origin_summary.csv"
+    st.markdown(
+        '<div class="section-heading"><h3>Repeated rolling-origin evaluation</h3>'
+        '<span>Separate 4-, 8-, and 12-week attention-velocity horizons</span></div>',
+        unsafe_allow_html=True,
+    )
+    if rolling_path.is_file():
+        rolling = pd.read_csv(rolling_path)
+        st.caption(
+            "Each chronological origin is evaluated separately. With four-week "
+            "origin spacing, target windows overlap; treat these as diagnostics, "
+            "not independent samples or evidence of commercial demand."
+        )
+        st.dataframe(rolling, use_container_width=True, hide_index=True)
+    else:
+        st.info(
+            "No repeated-origin results are available yet. Run "
+            "src/rolling_origin_backtest.py to generate them."
+        )
+
+with tab_sources:
+    st.markdown(
+        '<div class="section-heading"><h3>Signal availability</h3>'
+        '<span>Freshness, coverage, and access are shown separately from momentum</span></div>',
+        unsafe_allow_html=True,
+    )
+    latest_12_weeks = index[
+        index["week"] > latest_week - pd.Timedelta(weeks=12)
+    ].copy()
+    if "is_active_week" in latest_12_weeks:
+        brand_coverage = (
+            pd.to_numeric(latest_12_weeks["is_active_week"], errors="coerce")
+            .fillna(0)
+            .groupby(latest_12_weeks["brand_name"])
+            .mean()
+        )
+        mean_social_coverage = (
+            float(brand_coverage.mean()) if not brand_coverage.empty else 0.0
+        )
+        active_social_brands = int((brand_coverage > 0).sum())
+        lowest_coverage = brand_coverage.sort_values().head(5)
+    else:
+        brand_coverage = pd.Series(dtype=float)
+        mean_social_coverage = 0.0
+        active_social_brands = 0
+        lowest_coverage = pd.Series(dtype=float)
+
+    trend_observations = int(latest_12_weeks["trend_interest"].notna().sum())
+    trend_total = int(latest_12_weeks["brand_name"].nunique() * 12)
+    rows = [
+        {
+            "Source": "Google Trends",
+            "Status": "Available",
+            "Coverage / latest": f"{trend_observations}/{trend_total} brand-weeks observed",
+            "Collection scope": "Global search interest; not Hong Kong-specific",
+        },
+        {
+            "Source": "Official Instagram",
+            "Status": "Available with sparse brands",
+            "Coverage / latest": (
+                f"{mean_social_coverage:.1%} mean recent activity; "
+                f"{active_social_brands}/{len(brand_coverage)} brands active"
+            ),
+            "Collection scope": "Brand-owned public account posts only",
+        },
+    ]
+
+    public_panel = ROOT / "data/processed/public_ugc_weekly.csv"
+    source_status = ugc_status.get("sources", {})
+    if not isinstance(source_status, dict):
+        source_status = {}
+    for key, label in (
+        ("instagram", "Instagram public UGC"),
+        ("threads", "Threads public UGC"),
+    ):
+        result = source_status.get(key, {})
+        result = result if isinstance(result, dict) else {}
+        state = str(result.get("status", "not_checked"))
+        detail = str(result.get("reason", "No successful collection is recorded."))
+        platform_name = "instagram_hashtag" if key == "instagram" else "threads_keyword"
+        count = 0
+        latest_ugc_week = "—"
+        if public_panel.is_file():
+            panel = pd.read_csv(public_panel)
+            panel = panel[panel["platform"] == platform_name]
+            count = int(panel["sampled_post_count"].sum()) if not panel.empty else 0
+            latest_ugc_week = (
+                str(panel["week"].max()) if not panel.empty else "—"
+            )
+        rows.append(
+            {
+                "Source": label,
+                "Status": state.replace("_", " ").title(),
+                "Coverage / latest": (
+                    f"{count} sampled posts; latest sampled week {latest_ugc_week}"
+                ),
+                "Collection scope": detail,
+            }
+        )
+    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+
+    if not lowest_coverage.empty:
+        st.caption(
+            "Lowest official-Instagram activity coverage in the latest 12 "
+            "feature weeks: "
+            + ", ".join(
+                f"{brand} {coverage:.1%}"
+                for brand, coverage in lowest_coverage.items()
+            )
+            + ". A quiet official account is not proof of no consumer interest."
+        )
+    st.warning(
+        "Public Instagram/Threads UGC is sampled platform content, not a census. "
+        "It is not included in the score or forecast unless access is approved "
+        "and held-out tests show incremental predictive value. Public attention "
+        "does not establish sales, purchase intent, or causation."
+    )
+    for key, label in (
+        ("instagram", "Instagram hashtag search"),
+        ("threads", "Threads keyword search"),
+    ):
+        result = source_status.get(key, {})
+        if not isinstance(result, dict):
+            continue
+        if result.get("status") == "blocked":
+            st.error(f"{label} is blocked: {result.get('reason', 'access unavailable')}")
+        elif result.get("status") == "collected":
+            st.success(
+                f"{label} collected {result.get('sampled_rows', 0)} "
+                "aggregate row(s) from "
+                f"{result.get('query_count', 0)} pilot query(s). "
+                "This sample is excluded from scores and forecasts."
+            )
+        elif result.get("status") == "error":
+            st.warning(f"{label} failed: {result.get('reason', 'source unavailable')}")

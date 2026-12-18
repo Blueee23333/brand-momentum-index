@@ -1,10 +1,20 @@
 # Instagram data extraction: reuse guide
 
-This project's real dataset was collected with **Meta's Instagram API with
-Facebook Login, using Business Discovery**. The saved collection journal records
-100 posts each from `@aesop`, `@frette`, and `@abysshabidecor` (300 total), all
-with `source=meta_business_discovery` and `is_mock=false`. Browser scraping was
-not the source of these records.
+This project's official-account dataset was collected with **Meta's Instagram
+API with Facebook Login, using Business Discovery**. The current cleaned panel
+contains 12,100 posts across all 30 roster brands. The clean export excludes
+post IDs, account usernames, permalinks, comments, commenter data, and
+pagination cursors. Browser scraping was not the source of these records.
+
+The local credential is read from the ignored `.env` file as
+`INSTAGRAM_ACCESS_TOKEN` (or `META_ACCESS_TOKEN`). A targeted CORSI DESIGN
+Business Discovery refresh succeeded on 2026-11-27. Tokens can expire, so
+check the result of each refresh and rotate credentials only through local
+secret handling. Never send a token through chat, browser output, commands, or
+logs. Instagram Public Content Access was added to the Meta app for testing on
+2026-11-27; one CORSI hashtag smoke test returned one sampled post. This is
+test-mode access, not production approval. Threads still has no configured
+authorized token.
 
 ## 1. Set up the connection
 
@@ -50,6 +60,25 @@ same-origin browser client can POST `{"token":"<authorized user token>"}` to
 that URL; the server closes after receipt or a ten-minute wait. For a new
 project, prefer secret-manager injection unless you already have a local client
 for the handoff.
+
+For this repository, refresh one verified brand without refetching every
+account and while retaining all other cached brands:
+
+```bash
+.venv-forecast311/bin/python src/fetch_brand_social.py \
+  --brand "CORSI DESIGN" --refresh
+```
+
+The clean panel is rebuilt from the complete current-roster cache after the
+selected account succeeds. Failed requests preserve the previous cache and
+clean panel. Use `--rebuild-from-cache` to regenerate the derived panel without
+any API calls.
+
+On the current macOS user account, a weekly `launchd` job runs this CORSI-only
+refresh. It updates the official-account cache and clean post panel; it does
+not collect public UGC or automatically regenerate multimodal features,
+momentum indices, or forecasts. The job requires a valid local token and logs
+to `~/Library/Logs/brand-momentum/`.
 
 ## 2. Run the collector in another project
 
@@ -138,14 +167,53 @@ time, not the date a post was published.
   version control. Pending responses can contain temporary media URLs. Collect
   and reuse data only as permitted by Meta's terms and applicable permissions.
 
-## Optional: existing Instagram session
+## Public UGC is a separate permission-gated source
 
-The separate [Instaloader collector](src/collector/ig_scraper.py) can use
-`--username YOUR_USERNAME --session-file /path/to/local-session` or explicitly
-import cookies from a local browser with `--browser chrome` (also `firefox`,
-`safari`, `edge`, or `brave`). A browser tab alone does not authenticate the
-collector. Use only your own authorized session and a separate `--data-dir`;
-never transfer cookies or session files as part of the project handoff. Resolve
-login challenges manually and respect platform access limits. See the
-[project README](README.md#browsersession-based-collection-alternative) for
-the alternative commands.
+`src/fetch_public_ugc.py` uses only Meta's documented Instagram hashtag and
+Threads keyword-search APIs. Instagram hashtag search requires App Review for
+Instagram Public Content Access and `instagram_basic`, and is limited to 30
+unique hashtags per rolling seven days. Threads public search requires approved
+`threads_keyword_search`; without approval, results may be limited to the
+authenticated user's own posts. The Instagram feature is currently ready for
+testing in this app; submit and pass App Review before relying on broad
+production access. The configured `THREADS_ACCESS_TOKEN` passes basic `/me`
+authentication, and the eight-query Threads pilot completed with HTTP 200 but
+zero observed posts; all eight aggregates are `sampled_no_results`. This
+confirms the endpoint accepted the token, but does not confirm public
+third-party search. A follow-up Jellycat search using explicit `TOP`/`KEYWORD`
+and `TOP`/`TAG` modes also returned HTTP 200 with zero results. Meta limits
+unapproved apps to the authenticated user's own posts. Keep
+`THREADS_KEYWORD_SEARCH_APPROVED` unset until public-search access is approved
+and verified. The collector stores sampled brand-week aggregates only and does
+not fall back to browser-session scraping or cookies.
+
+### Official Threads profile collection
+
+`src/fetch_threads_profile.py` uses Meta's documented `profile_lookup`,
+`profile_posts`, and per-post `conversation` endpoints. It saves a bounded,
+detailed profile export separately from the aggregate UGC panel, including
+post media and repost references, paginating replies, and omitting reply-author
+usernames. Generated exports are local-only under `data/raw/threads_profile/`.
+Public profile lookup requires `threads_profile_discovery`; public posts also
+require approved `threads_basic` access. Reading replies requires
+`threads_read_replies`, and Meta scopes reply retrieval to users' own posts, so
+full replies for a third-party brand account may require that account to
+authorize the app. Standard profile-discovery access is limited to select Meta
+accounts, not arbitrary brands.
+
+Test a bounded sample of Jellycat's latest 100 posts after granting the needed
+permissions and generating a token with those permissions:
+
+```bash
+.venv-forecast311/bin/python -m src.fetch_threads_profile \
+  --username jellycat --max-posts 100
+```
+
+The current configured token was tested against
+`GET /profile_lookup?username=jellycat` and returned HTTP 400, API error 10.
+No profile data was returned or saved. This is an access/permission blocker,
+not evidence that the account has no posts. Request the required permissions
+and access in Meta's app dashboard, then generate a token with those
+permissions before retrying. Per-post repost, like, and reply insights require
+access to the profile's own insights; profile-level counters are not a
+substitute for those per-post metrics.
